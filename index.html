@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceylon Travel — Welcome to Sri Lanka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --peach: #f7d9c6;
+      --peach-mid: #fbe7da;
+      --peach-end: #fdf0e7;
+      --ink: #1d1a1c;
+      --muted: #5c5156;
+      --light-muted: #8a7f83;
+      --orange: #f39419;
+      --star-yellow: #f7c325;
+      --heart-red: #ff4d5e;
+      --ease: cubic-bezier(.65, 0, .35, 1);
+      --out: cubic-bezier(.16, 1, .3, 1);
+      --pad-x: clamp(20px, 7.5vw, 150px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      cursor: none !important;
+    }
+
+    html {
+      background: #f7d9c6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f7d9c6 0, #f7d9c6 115vh, #fbe7da 175vh, #fdf0e7 100%);
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ================= CUSTOM CURSOR ================= */
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 26px;
+      height: 26px;
+      margin: -13px 0 0 -13px;
+      border-radius: 50%;
+      background: rgba(72, 62, 68, .55);
+      border: 0 solid rgba(20, 16, 18, .9);
+      pointer-events: none;
+      z-index: 99999;
+      opacity: 0;
+      will-change: transform, width, height, margin;
+      transition:
+        width .25s var(--out),
+        height .25s var(--out),
+        margin .25s var(--out),
+        background-color .25s var(--out),
+        border-width .25s var(--out),
+        opacity .2s ease;
+    }
+
+    .cursor-dot.is-visible {
+      opacity: 1;
+    }
+
+    .cursor-dot.is-hover {
+      width: 38px;
+      height: 38px;
+      margin: -19px 0 0 -19px;
+      background: rgba(72, 62, 68, .35);
+    }
+
+    .cursor-dot.is-pressed {
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      background: transparent;
+      border-width: 5px;
+    }
+
+    body.is-rec .cursor-dot {
+      width: 50px;
+      height: 50px;
+      margin: -25px 0 0 -25px;
+    }
+
+    body.is-rec .cursor-dot.is-hover {
+      width: 58px;
+      height: 58px;
+      margin: -29px 0 0 -29px;
+      background: rgba(72, 62, 68, .35);
+    }
+
+    body.is-rec .cursor-dot.is-pressed {
+      width: 62px;
+      height: 62px;
+      margin: -31px 0 0 -31px;
+      background: transparent;
+      border-width: 7px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 74px;
+      padding: 0 var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 200;
+      color: rgba(255, 255, 255, .92);
+      background: transparent;
+      border-bottom: 1px solid rgba(255, 255, 255, .28);
+      transition:
+        background-color .5s var(--ease),
+        color .5s var(--ease),
+        border-color .5s var(--ease),
+        backdrop-filter .5s var(--ease);
+    }
+
+    .nav.is-solid {
+      background: rgba(247, 217, 198, .86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--ink);
+      border-bottom-color: rgba(29, 26, 28, .08);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-weight: 300;
+      font-size: 26px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 42px;
+      background: currentColor;
+      opacity: .45;
+      margin: 0 28px;
+      flex-shrink: 0;
+    }
+
+    .nav-visitors {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: clamp(22px, 3vw, 44px);
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 14.5px;
+      font-weight: 400;
+      letter-spacing: .01em;
+      padding: 6px 0;
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1.5px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform .36s var(--ease);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+    }
+
+    .nav-menu-popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 220px;
+      background: rgba(255, 255, 255, .96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 24px 54px rgba(50, 26, 24, .22);
+      border: 1px solid rgba(29, 26, 28, .07);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px) scale(.97);
+      transition: opacity .24s var(--out), transform .24s var(--out);
+      z-index: 250;
+    }
+
+    .nav-menu-popover.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .nav-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color .2s ease;
+    }
+
+    .nav-menu-item:hover {
+      background: rgba(247, 217, 198, .55);
+    }
+
+    .nav-menu-item.is-current {
+      background: rgba(243, 148, 25, .14);
+      color: #b76704;
+      font-weight: 600;
+    }
+
+    .nav-host {
+      font-size: 14px;
+      font-weight: 400;
+      white-space: nowrap;
+      transition: opacity .25s ease;
+    }
+
+    .nav-host:hover {
+      opacity: .72;
+    }
+
+    .nav-globe {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      transition: opacity .25s ease;
+    }
+
+    .nav-globe:hover {
+      opacity: .72;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 8px 5px 10px;
+      border: 1.5px solid currentColor;
+      border-radius: 9px;
+      transition: background-color .25s ease, transform .25s var(--out);
+    }
+
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, .12);
+    }
+
+    .nav.is-solid .nav-pill:hover {
+      background: rgba(29, 26, 28, .06);
+    }
+
+    .nav-user-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-user-circle svg {
+      color: #6b5258;
+    }
+
+    .nav.is-solid .nav-user-circle svg {
+      color: #f7d9c6;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 680px;
+      overflow: hidden;
+      background: #4e3b43;
+      user-select: none;
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .slide.is-under,
+    .slide.is-over,
+    .slide.is-current {
+      opacity: 1;
+    }
+
+    .slide.is-under { z-index: 2; }
+    .slide.is-current { z-index: 2; }
+    .slide.is-over { z-index: 3; }
+
+    .slide-photo {
+      position: absolute;
+      inset: -3%;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transform: scale(1.04);
+      will-change: transform;
+    }
+
+    .slide-tint {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(84, 64, 74, .42) 0%, rgba(84, 64, 74, .08) 26%, transparent 46%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .slide-title {
+      position: absolute;
+      z-index: 3;
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: .9;
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -0.015em;
+    }
+
+    .slide[data-slide="0"] .slide-title {
+      font-size: clamp(38px, 6.1vw, 110px);
+      left: 3.2vw;
+      top: calc(74px + 2.6vh);
+    }
+
+    .slide[data-slide="1"] .slide-title {
+      font-size: clamp(38px, 6.4vw, 116px);
+      left: 3.2vw;
+      top: calc(74px + 2.6vh);
+    }
+
+    .slide[data-slide="2"] .slide-title {
+      font-size: clamp(44px, 8.6vw, 148px);
+      left: 6.5vw;
+      top: calc(74px + 3.5vh);
+      line-height: .95;
+    }
+
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding-bottom: 0.04em;
+      margin-bottom: -0.04em;
+    }
+
+    .word-inner {
+      display: inline-block;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .86) 36%, rgba(255, 255, 255, .16) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      transform: translateY(105%);
+      transition: transform 1.15s var(--out);
+    }
+
+    .hero.is-ready .slide[data-slide="0"] .word-inner,
+    .slide.words-in .word-inner,
+    .slide.is-under .word-inner {
+      transform: translateY(0%);
+    }
+
+    .slide.is-over .word-inner {
+      transform: translateY(0%);
+      transition: none;
+    }
+
+    .mist-band {
+      position: absolute;
+      top: -6%;
+      bottom: -6%;
+      width: 34vw;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(ellipse at center, rgba(255, 236, 226, .75) 0%, rgba(255, 236, 226, .4) 40%, rgba(255, 236, 226, 0) 72%);
+      filter: blur(10px);
+      will-change: left, opacity;
+    }
+
+    /* ================= CLOUDS ================= */
+    .cloud-top-wrap {
+      position: absolute;
+      top: -30%;
+      left: -6%;
+      right: -6%;
+      height: 80%;
+      z-index: 6;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0;
+      will-change: opacity, transform;
+      -webkit-mask-image: linear-gradient(0deg, transparent 0%, black 38%);
+      mask-image: linear-gradient(0deg, transparent 0%, black 38%);
+    }
+
+    .cloud-top-img {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      transform: scaleY(-1);
+    }
+
+    .cloud-bottom-bank {
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      bottom: -6%;
+      height: 78%;
+      z-index: 7;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      will-change: transform;
+      transform-origin: center bottom;
+    }
+
+    .cloud-copy {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -6%;
+      right: -6%;
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 38%);
+      mask-image: linear-gradient(180deg, transparent 0%, black 38%);
+      will-change: transform;
+    }
+
+    .cloud-copy--back {
+      opacity: .85;
+      animation: cloudDriftBack 34s ease-in-out infinite alternate;
+    }
+
+    .cloud-copy--front {
+      animation: cloudDriftFront 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes cloudDriftFront {
+      0% { transform: translateX(-2.5%); }
+      100% { transform: translateX(2.5%); }
+    }
+
+    @keyframes cloudDriftBack {
+      0% { transform: scaleX(-1) translate(-3%, 0%); }
+      100% { transform: scaleX(-1) translate(3%, -4%); }
+    }
+
+    .hero-bottom-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46%;
+      z-index: 8;
+      pointer-events: none;
+      background: linear-gradient(180deg,
+        rgba(247, 217, 198, 0) 0%,
+        rgba(247, 217, 198, .45) 45%,
+        rgba(247, 217, 198, .92) 82%,
+        #f7d9c6 100%);
+    }
+
+    /* ================= RIGHT RAIL ================= */
+    .rail {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .rail-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, .36);
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        top .9s var(--ease),
+        left .9s var(--ease),
+        width .9s var(--ease),
+        height .9s var(--ease),
+        opacity 1.1s var(--out);
+    }
+
+    .hero.is-ready .rail-ring {
+      opacity: 1;
+    }
+
+    .rail-halo {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.6px solid rgba(255, 255, 255, .55);
+      pointer-events: none;
+      opacity: 0;
+      transition:
+        top .9s var(--ease),
+        left .9s var(--ease),
+        width .9s var(--ease),
+        height .9s var(--ease),
+        opacity .8s var(--out);
+    }
+
+    .hero.is-ready .rail-halo {
+      opacity: 1;
+    }
+
+    .rail-thumb {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, .92);
+      box-shadow: 0 10px 26px rgba(60, 30, 30, .28);
+      overflow: hidden;
+      pointer-events: auto;
+      transform: scale(0);
+      transition:
+        top .9s var(--ease),
+        left .9s var(--ease),
+        width .9s var(--ease),
+        height .9s var(--ease),
+        transform .75s var(--out),
+        box-shadow .35s var(--out);
+    }
+
+    .rail-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      transform: scale(1.08);
+    }
+
+    .rail-thumb.is-shown {
+      transform: scale(1);
+    }
+
+    .rail-thumb.is-shown:hover {
+      transform: scale(1.07);
+      box-shadow: 0 16px 36px rgba(50, 24, 24, .38);
+    }
+
+    .rail-connector {
+      position: absolute;
+      height: 3px;
+      border-radius: 99px;
+      background: #fff;
+      transform-origin: right center;
+      transform: scaleX(0);
+      transition:
+        transform .5s var(--out),
+        top .9s var(--ease),
+        left .9s var(--ease),
+        width .9s var(--ease);
+    }
+
+    .rail-connector.is-visible {
+      transform: scaleX(1);
+    }
+
+    .rail-caption {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transform: translateY(-50%);
+      transition: top .9s var(--ease), right .9s var(--ease);
+    }
+
+    .caption-text {
+      text-align: right;
+      color: #fff;
+      -webkit-clip-path: inset(0 100% 0 0);
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path .9s var(--out), -webkit-clip-path .9s var(--out);
+    }
+
+    .rail-caption.is-visible .caption-text {
+      -webkit-clip-path: inset(0 0 0 0);
+      clip-path: inset(0 0 0 0);
+    }
+
+    .caption-title {
+      font-weight: 300;
+      font-size: clamp(26px, 2.75vw, 40px);
+      line-height: 1.1;
+      text-shadow: 0 4px 20px rgba(45, 22, 24, .32);
+      white-space: nowrap;
+      margin-bottom: 6px;
+    }
+
+    .caption-desc {
+      font-size: clamp(12px, 1vw, 14.5px);
+      font-weight: 400;
+      line-height: 1.45;
+      opacity: .88;
+      max-width: 250px;
+      margin-left: auto;
+      text-shadow: 0 2px 14px rgba(45, 22, 24, .28);
+    }
+
+    .caption-bar {
+      width: 3px;
+      border-radius: 99px;
+      background: #fff;
+      flex-shrink: 0;
+      transform-origin: top center;
+      transform: scaleY(0);
+      transition: transform .6s var(--out);
+    }
+
+    .rail-caption.is-visible .caption-bar {
+      transform: scaleY(1);
+    }
+
+    /* ================= SEARCH BAR ================= */
+    .search-wrap {
+      position: absolute;
+      left: 50%;
+      bottom: calc(20vh + 2px);
+      transform: translate(-50%, 30px);
+      width: min(900px, calc(100% - 40px));
+      z-index: 25;
+      opacity: 0;
+      transition: transform 1s var(--out), opacity 1s var(--out);
+    }
+
+    .hero.is-ready .search-wrap {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .search-bar {
+      height: 90px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, .93);
+      box-shadow: 0 18px 60px rgba(120, 70, 60, .16);
+      display: flex;
+      align-items: center;
+      padding: 9px 14px 9px 10px;
+      gap: 4px;
+      position: relative;
+    }
+
+    .search-field {
+      flex: 1;
+      height: 72px;
+      border-radius: 14px;
+      padding: 0 clamp(10px, 1.2vw, 18px);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      background: transparent;
+      transition: background-color .25s ease, box-shadow .25s ease;
+      min-width: 0;
+    }
+
+    .search-field--dest {
+      flex: 1.35;
+    }
+
+    .search-field:hover,
+    .search-field.is-active {
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(120, 80, 70, .14);
+    }
+
+    .search-field-icon {
+      flex-shrink: 0;
+      color: var(--ink);
+      opacity: .75;
+    }
+
+    .search-field-text {
+      min-width: 0;
+    }
+
+    .search-field-label {
+      font-size: clamp(16px, 1.35vw, 20px);
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-field-sub {
+      font-size: 13px;
+      color: var(--light-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-field-sub.has-value {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .search-send {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--ink);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-left: 8px;
+      transition: transform .3s var(--out), background-color .25s ease;
+    }
+
+    .search-send:hover {
+      transform: scale(1.1) rotate(-8deg);
+    }
+
+    /* Popovers */
+    .popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(90, 50, 45, .2);
+      padding: 20px 22px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity .25s var(--out), transform .25s var(--out);
+      z-index: 40;
+    }
+
+    .popover.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .popover--calendar {
+      left: 50%;
+      transform: translate(-50%, -8px);
+      width: 300px;
+    }
+
+    .popover--calendar.is-open {
+      transform: translate(-50%, 0);
+    }
+
+    .popover--visitors {
+      right: 52px;
+      width: 280px;
+    }
+
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .cal-month {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .cal-nav {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--ink);
+      transition: background-color .2s ease;
+    }
+
+    .cal-nav:hover {
+      background: #f5ebe4;
+    }
+
+    .cal-weekdays,
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 34px);
+      justify-content: center;
+      row-gap: 4px;
+    }
+
+    .cal-weekdays span {
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--light-muted);
+      text-transform: uppercase;
+    }
+
+    .cal-day {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 9px;
+      color: var(--ink);
+      transition: background-color .15s ease, color .15s ease;
+    }
+
+    .cal-day:hover:not(.is-disabled):not(.is-edge) {
+      background: #f7d9c6;
+    }
+
+    .cal-day.is-in-range {
+      background: #fbe7da;
+      border-radius: 0;
+    }
+
+    .cal-day.is-edge {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+      border-radius: 9px;
+    }
+
+    .cal-day.is-disabled {
+      color: #ccc3c6;
+      pointer-events: none;
+    }
+
+    .cal-day.is-empty {
+      pointer-events: none;
+    }
+
+    .guest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    .guest-row + .guest-row {
+      border-top: 1px solid rgba(29, 26, 28, .08);
+    }
+
+    .guest-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .guest-sub {
+      font-size: 12px;
+      color: var(--light-muted);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stepper-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(29, 26, 28, .25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+      transition: border-color .2s ease, background-color .2s ease;
+    }
+
+    .stepper-btn:hover {
+      border-color: var(--ink);
+      background: rgba(29, 26, 28, .05);
+    }
+
+    .stepper-val {
+      min-width: 16px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ================= STAYS SECTION ================= */
+    .stays {
+      position: relative;
+      z-index: 15;
+      margin-top: -17vh;
+      padding: 0 var(--pad-x) 96px;
+    }
+
+    .stays-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stays-heading {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(26px, 2.45vw, 36px);
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .see-all-btn {
+      padding: 8px 20px;
+      border: 1.4px solid var(--ink);
+      border-radius: 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background-color .28s ease, color .28s ease;
+    }
+
+    .see-all-btn:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .stays-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(14px, 2.2vw, 30px);
+    }
+
+    /* Card component */
+    .stay-card {
+      position: relative;
+      aspect-ratio: 203 / 268;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(110, 60, 50, .16);
+      background: #e6c6b5;
+      opacity: 0;
+      transform: translateY(40px);
+      transition:
+        opacity .8s var(--out),
+        transform .8s var(--out),
+        box-shadow .4s var(--out);
+    }
+
+    .stay-card.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stay-card.is-in:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px rgba(110, 60, 50, .25);
+    }
+
+    .stay-card-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--out);
+    }
+
+    .stay-card:hover .stay-card-img {
+      transform: scale(1.07);
+    }
+
+    .stay-card-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 12, 14, 0) 42%, rgba(20, 12, 14, .76) 100%);
+      pointer-events: none;
+    }
+
+    .stay-price-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      background: rgba(255, 255, 255, .82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      z-index: 2;
+    }
+
+    .stay-price-pill span {
+      font-weight: 400;
+      opacity: .6;
+    }
+
+    .heart-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .14);
+      transition: transform .28s var(--out);
+    }
+
+    .heart-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.8;
+      transition: fill .2s ease, stroke .2s ease;
+    }
+
+    .heart-btn.is-liked svg {
+      fill: var(--heart-red);
+      stroke: var(--heart-red);
+    }
+
+    .heart-btn.is-pop {
+      animation: heartPop .35s var(--out);
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+
+    .stay-card-info {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      color: #fff;
+      z-index: 2;
+    }
+
+    .stay-card-name {
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .stay-card-loc {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      opacity: .88;
+      margin-bottom: 6px;
+    }
+
+    .stay-card-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .stars-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* ================= DETAIL VIEW ================= */
+    .detail-page {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: #fff;
+      overflow-y: auto;
+      overflow-x: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .55s var(--ease);
+    }
+
+    .detail-page.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .detail-peach-band {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 290px;
+      background: #f7d9c6;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .detail-inner {
+      position: relative;
+      z-index: 1;
+      padding: 100px var(--pad-x) 84px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .crumb-link {
+      font-weight: 500;
+      transition: opacity .2s ease;
+    }
+
+    .crumb-link:hover {
+      opacity: .65;
+    }
+
+    .crumb-sep {
+      opacity: .55;
+    }
+
+    .crumb-current {
+      color: var(--light-muted);
+    }
+
+    .detail-columns {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .detail-main-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 512 / 445;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #edd0be;
+      box-shadow: 0 18px 46px rgba(100, 60, 50, .14);
+    }
+
+    .detail-main-photo-wrap.is-hidden-for-flight {
+      opacity: 0;
+    }
+
+    .detail-img-low,
+    .detail-img-high {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-img-high {
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+
+    .detail-img-high.is-loaded {
+      opacity: 1;
+    }
+
+    .detail-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .detail-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform .35s var(--out), box-shadow .35s var(--out);
+    }
+
+    .detail-thumb:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(90, 50, 40, .16);
+    }
+
+    .detail-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-thumb-more {
+      position: absolute;
+      inset: 0;
+      background: rgba(29, 26, 28, .48);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    /* Detail right column */
+    .detail-title {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(30px, 2.7vw, 38px);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .detail-host {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .detail-host-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .detail-about-heading {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-weight: 400;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .detail-about-copy {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .booking-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 16px 44px rgba(100, 60, 50, .12);
+      border: 1px solid rgba(29, 26, 28, .05);
+      margin-bottom: 24px;
+    }
+
+    .booking-price {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .booking-price span {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--light-muted);
+    }
+
+    .booking-dates-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f5f3f2;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .booking-dates-box::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      bottom: 12px;
+      width: 1px;
+      background: rgba(29, 26, 28, .12);
+    }
+
+    .booking-date-col:last-child {
+      padding-left: 16px;
+    }
+
+    .booking-date-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--light-muted);
+      margin-bottom: 3px;
+    }
+
+    .booking-date-val {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .booking-guests-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 2px 18px;
+    }
+
+    .booking-guests-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .book-now-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .01em;
+      transition: background-color .3s ease, transform .25s var(--out);
+    }
+
+    .book-now-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+
+    .book-now-btn.is-booked {
+      background: #2e9f5b;
+    }
+
+    .detail-rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid rgba(29, 26, 28, .1);
+      border-bottom: 1px solid rgba(29, 26, 28, .1);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .rating-score-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rating-num {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .rating-count {
+      font-size: 13px;
+      color: var(--light-muted);
+    }
+
+    .reviewer-avatars {
+      display: flex;
+      align-items: center;
+    }
+
+    .reviewer-avatars img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+    }
+
+    .reviewer-avatars img + img {
+      margin-left: -10px;
+    }
+
+    .rate-now-btn {
+      padding: 7px 16px;
+      border: 1.3px solid var(--ink);
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .rate-now-btn:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .amenities-heading {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-weight: 400;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px 12px;
+    }
+
+    .amenity-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .amenity-item svg {
+      flex-shrink: 0;
+      color: var(--ink);
+    }
+
+    /* Stagger reveal for detail blocks */
+    .detail-stagger {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .65s var(--out), transform .65s var(--out);
+    }
+
+    .detail-page.is-revealed .detail-stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .similar-section {
+      margin-top: 64px;
+    }
+
+    .similar-heading {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(24px, 2.2vw, 32px);
+      margin-bottom: 24px;
+    }
+
+    /* Shared-element flying clone */
+    .flight-clone {
+      position: fixed;
+      z-index: 180;
+      object-fit: cover;
+      pointer-events: none;
+      box-shadow: 0 22px 54px rgba(80, 40, 35, .28);
+      will-change: top, left, width, height, border-radius;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1000px) {
+      .nav-center,
+      .nav-host {
+        display: none;
+      }
+
+      .stays-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .detail-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-divider,
+      .nav-visitors {
+        display: none;
+      }
+
+      .slide[data-slide="0"] .slide-title,
+      .slide[data-slide="1"] .slide-title,
+      .slide[data-slide="2"] .slide-title {
+        font-size: 13.5vw;
+        white-space: normal;
+        max-width: 80vw;
+        left: 20px;
+        line-height: .96;
+      }
+
+      .rail-caption,
+      .rail-connector {
+        display: none !important;
+      }
+
+      .search-wrap {
+        bottom: 16vh;
+      }
+
+      .search-bar {
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        padding: 10px;
+        border-radius: 22px;
+      }
+
+      .search-field {
+        height: 62px;
+        padding: 0 10px;
+        gap: 8px;
+      }
+
+      .search-field-label {
+        font-size: 16px;
+      }
+
+      .search-field-sub {
+        font-size: 11.5px;
+      }
+
+      .search-send {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 44px;
+        margin-left: 0;
+        margin-top: 2px;
+      }
+
+      .popover--visitors {
+        right: 0;
+        width: 100%;
+      }
+
+      .popover--calendar {
+        width: min(300px, calc(100vw - 40px));
+      }
+
+      .stays {
+        margin-top: -8vh;
+      }
+
+      .amenities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <script src="loader.js"></script>
+
+  <!-- NAVIGATION -->
+  <header class="nav" id="navbar">
+    <div class="nav-left">
+      <button type="button" class="nav-logo clickable" id="navLogo">Ceylon Travel</button>
+      <div class="nav-divider" aria-hidden="true"></div>
+      <button type="button" class="nav-visitors clickable" id="navVisitors">
+        <span>Visitors</span>
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4.5L6 7.5L9 4.5" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="nav-center" aria-label="Main navigation">
+      <a href="#stays" class="nav-link clickable" data-nav="apartments">Apartments</a>
+      <a href="where-to-go.html" class="nav-link clickable">Where to go</a>
+      <a href="#stays" class="nav-link clickable" data-nav="contact">Contact Us</a>
+    </nav>
+
+    <div class="nav-right">
+      <button type="button" class="nav-host clickable">Become a host</button>
+      <button type="button" class="nav-globe clickable" aria-label="Language and region">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M2.5 12h19" />
+          <path d="M12 2.5a14.5 14.5 0 0 1 0 19a14.5 14.5 0 0 1 0-19Z" />
+        </svg>
+      </button>
+      <button type="button" class="nav-pill clickable" id="navMenuBtn" aria-label="Account menu">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <span class="nav-user-circle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8.5" r="4" />
+            <path d="M4.5 20.5c0-3.8 3.4-6.2 7.5-6.2s7.5 2.4 7.5 6.2" />
+          </svg>
+        </span>
+      </button>
+      <div class="nav-menu-popover" id="navMenuPopover">
+        <a href="index.html" class="nav-menu-item is-current clickable">Home</a>
+        <a href="#stays" class="nav-menu-item clickable" data-menu-nav="apartments">Apartments &amp; Villas</a>
+        <a href="where-to-go.html" class="nav-menu-item clickable">Where to Go</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LANDING VIEW -->
+  <main id="landingMain">
+    <section class="hero" id="hero">
+      <div class="hero-slides" id="heroSlides">
+        <!-- Slide 1 -->
+        <div class="slide is-current" data-slide="0">
+          <div class="slide-photo" style="background-image: url('images/hero-1.jpg'); background-position: center 62%;"></div>
+          <div class="slide-tint"></div>
+          <h1 class="slide-title">
+            <span class="word-mask"><span class="word-inner">WELCOME</span></span>
+            <span class="word-mask"><span class="word-inner">TO</span></span>
+            <span class="word-mask"><span class="word-inner">SRI</span></span>
+            <span class="word-mask"><span class="word-inner">LANKA</span></span>
+          </h1>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide" data-slide="1">
+          <div class="slide-photo" style="background-image: url('images/hero-2.jpg'); background-position: center 55%;"></div>
+          <div class="slide-tint"></div>
+          <h2 class="slide-title">
+            <span class="word-mask"><span class="word-inner">FIND</span></span>
+            <span class="word-mask"><span class="word-inner">PLACE</span></span>
+            <span class="word-mask"><span class="word-inner">TO</span></span>
+            <span class="word-mask"><span class="word-inner">STAY</span></span>
+          </h2>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide" data-slide="2">
+          <div class="slide-photo" style="background-image: url('images/hero-3.jpg'); background-position: center 40%;"></div>
+          <div class="slide-tint"></div>
+          <h2 class="slide-title">
+            <span class="word-mask"><span class="word-inner">EXPLORE</span></span><br />
+            <span class="word-mask"><span class="word-inner">SRI</span></span>
+            <span class="word-mask"><span class="word-inner">LANKA</span></span>
+          </h2>
+        </div>
+      </div>
+
+      <!-- Mist band for wipe -->
+      <div class="mist-band" id="mistBand" aria-hidden="true"></div>
+
+      <!-- Top cloud layer (scroll reveal) -->
+      <div class="cloud-top-wrap" id="cloudTopWrap" aria-hidden="true">
+        <div class="cloud-top-img" style="background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=2400&q=85');"></div>
+      </div>
+
+      <!-- Bottom cloud bank -->
+      <div class="cloud-bottom-bank" id="cloudBottomBank" aria-hidden="true">
+        <div class="cloud-copy cloud-copy--back" style="background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=2400&q=85');"></div>
+        <div class="cloud-copy cloud-copy--front" style="background-image: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&w=2400&q=85');"></div>
+      </div>
+
+      <!-- Bottom peach fade -->
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
+
+      <!-- Right Rail -->
+      <div class="rail" id="rail">
+        <div class="rail-ring" id="ringOuter"></div>
+        <div class="rail-ring" id="ringInner"></div>
+        <div class="rail-halo" id="railHalo"></div>
+
+        <!-- Top thumb: tuk-tuk (lit on slide 3 -> index 2) -->
+        <button type="button" class="rail-thumb clickable" data-target-slide="2" aria-label="Explore Sri Lanka — Coastal Tuk-tuk">
+          <img src="images/thumb-tuktuk.jpg" alt="Sri Lankan tuk-tuk" />
+        </button>
+
+        <!-- Middle thumb: tea hills (lit on slide 2 -> index 1) -->
+        <button type="button" class="rail-thumb clickable" data-target-slide="1" aria-label="Find Place to Stay — Tea Plantations">
+          <img src="images/thumb-tea.jpg" alt="Sri Lankan tea plantations" />
+        </button>
+
+        <!-- Bottom thumb: Galle Fort & stilt fishermen (lit on slide 1 -> index 0) -->
+        <button type="button" class="rail-thumb clickable" data-target-slide="0" aria-label="Welcome to Sri Lanka — Galle Fort">
+          <img src="images/thumb-galle.jpg" alt="Galle Fort and stilt fishermen" />
+        </button>
+
+        <div class="rail-connector" id="railConnector"></div>
+
+        <div class="rail-caption" id="railCaption">
+          <div class="caption-text">
+            <h3 class="caption-title" id="captionTitle">Discover Sri Lanka</h3>
+            <p class="caption-desc" id="captionDesc">Discover Sri Lanka's finest coastal villas and misty tea sanctuaries for you and your family</p>
+          </div>
+          <div class="caption-bar" id="captionBar"></div>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-wrap" id="searchWrap">
+        <div class="search-bar" id="searchBar">
+          <button type="button" class="search-field search-field--dest clickable" data-field="dest">
+            <svg class="search-field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            <div class="search-field-text">
+              <div class="search-field-label">Sri Lanka</div>
+              <div class="search-field-sub">Choose the destination</div>
+            </div>
+          </button>
+
+          <button type="button" class="search-field is-active clickable" data-field="checkin" id="fieldCheckin">
+            <svg class="search-field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="2.5" />
+              <path d="M8 2v4M16 2v4M3 9.5h18" />
+            </svg>
+            <div class="search-field-text">
+              <div class="search-field-label">Check in</div>
+              <div class="search-field-sub" id="checkinSub">Add date</div>
+            </div>
+          </button>
+
+          <button type="button" class="search-field clickable" data-field="checkout" id="fieldCheckout">
+            <svg class="search-field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="2.5" />
+              <path d="M8 2v4M16 2v4M3 9.5h18" />
+            </svg>
+            <div class="search-field-text">
+              <div class="search-field-label">Check out</div>
+              <div class="search-field-sub" id="checkoutSub">Add date</div>
+            </div>
+          </button>
+
+          <button type="button" class="search-field clickable" data-field="visitors" id="fieldVisitors">
+            <svg class="search-field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="8" r="3.2" />
+              <path d="M3 19c0-3 2.7-4.8 6-4.8s6 1.8 6 4.8" />
+              <circle cx="16.5" cy="9.2" r="2.4" />
+              <path d="M16.5 14.5c2.5 0 4.5 1.4 4.5 3.8" />
+            </svg>
+            <div class="search-field-text">
+              <div class="search-field-label">Visitors</div>
+              <div class="search-field-sub" id="visitorsSub">Add guests</div>
+            </div>
+          </button>
+
+          <button type="button" class="search-send clickable" id="searchSend" aria-label="Search stays">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 2L11 13" />
+              <path d="M22 2L15 22l-4-9-9-4 20-7Z" />
+            </svg>
+          </button>
+
+          <!-- Calendar Popover -->
+          <div class="popover popover--calendar" id="calendarPopover" role="dialog" aria-label="Choose dates">
+            <div class="cal-head">
+              <button type="button" class="cal-nav clickable" id="calPrev" aria-label="Previous month">&#8249;</button>
+              <div class="cal-month" id="calMonthLabel">December 2026</div>
+              <button type="button" class="cal-nav clickable" id="calNext" aria-label="Next month">&#8250;</button>
+            </div>
+            <div class="cal-weekdays">
+              <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+            </div>
+            <div class="cal-days" id="calDaysGrid"></div>
+          </div>
+
+          <!-- Visitors Popover -->
+          <div class="popover popover--visitors" id="visitorsPopover" role="dialog" aria-label="Select guests">
+            <div class="guest-row">
+              <div>
+                <div class="guest-title">Adults</div>
+                <div class="guest-sub">Ages 13 or above</div>
+              </div>
+              <div class="stepper">
+                <button type="button" class="stepper-btn clickable" data-guest-type="adults" data-delta="-1" aria-label="Decrease adults">&minus;</button>
+                <span class="stepper-val" id="adultsVal">2</span>
+                <button type="button" class="stepper-btn clickable" data-guest-type="adults" data-delta="1" aria-label="Increase adults">+</button>
+              </div>
+            </div>
+            <div class="guest-row">
+              <div>
+                <div class="guest-title">Children</div>
+                <div class="guest-sub">Ages 2&ndash;12</div>
+              </div>
+              <div class="stepper">
+                <button type="button" class="stepper-btn clickable" data-guest-type="children" data-delta="-1" aria-label="Decrease children">&minus;</button>
+                <span class="stepper-val" id="childrenVal">0</span>
+                <button type="button" class="stepper-btn clickable" data-guest-type="children" data-delta="1" aria-label="Increase children">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOMENDED PLACES TO STAY -->
+    <section class="stays" id="stays">
+      <div class="stays-header">
+        <h2 class="stays-heading">Recomended Places to Stay</h2>
+        <button type="button" class="see-all-btn clickable" id="seeAllBtn">See All</button>
+      </div>
+      <div class="stays-grid" id="staysGrid"></div>
+    </section>
+  </main>
+
+  <!-- PROPERTY DETAIL PAGE -->
+  <section class="detail-page" id="detailPage" aria-hidden="true">
+    <div class="detail-peach-band" aria-hidden="true"></div>
+    <div class="detail-inner" id="detailInner">
+      <div class="breadcrumb detail-stagger" style="transition-delay: 250ms;">
+        <button type="button" class="crumb-link clickable" id="crumbHome">Home</button>
+        <span class="crumb-sep">&rsaquo;</span>
+        <span class="crumb-link">Type of places to stay</span>
+        <span class="crumb-sep">&rsaquo;</span>
+        <span class="crumb-link">Villas</span>
+        <span class="crumb-sep">&rsaquo;</span>
+        <span class="crumb-current" id="crumbCurrent">Galle Fort Heritage Villa, Galle Fort, Southern Province</span>
+      </div>
+
+      <div class="detail-columns">
+        <!-- Left column -->
+        <div class="detail-left">
+          <div class="detail-main-photo-wrap is-hidden-for-flight" id="detailPhotoWrap">
+            <img class="detail-img-low" id="detailImgLow" alt="" />
+            <img class="detail-img-high" id="detailImgHigh" alt="" />
+            <button type="button" class="heart-btn clickable" id="detailHeartBtn" aria-label="Save property">
+              <svg viewBox="0 0 24 24"><path d="M12 20.4s-7-4.5-9.2-8.7C1 8.3 2.9 4.5 6.8 4.5c2.2 0 3.9 1.2 5.2 2.9 1.3-1.7 3-2.9 5.2-2.9 3.9 0 5.8 3.8 4 7.2C19 15.9 12 20.4 12 20.4Z" /></svg>
+            </button>
+          </div>
+
+          <div class="detail-thumbs detail-stagger" style="transition-delay: 320ms;">
+            <div class="detail-thumb clickable">
+              <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005420_531ca3bc-da2a-48a8-9506-30b46f6725a5.png&w=500&q=85" alt="Interior bedroom suite" />
+            </div>
+            <div class="detail-thumb clickable">
+              <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005422_3d48e291-6d44-46fa-a18e-ab2f7c791839.png&w=500&q=85" alt="Interior lounge veranda" />
+            </div>
+            <div class="detail-thumb clickable">
+              <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005426_0b8053b2-b0af-4629-85b1-5800d8f100d0.png&w=500&q=85" alt="Interior dining and bath" />
+              <div class="detail-thumb-more">+9</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div class="detail-right">
+          <div class="detail-stagger" style="transition-delay: 320ms;">
+            <h1 class="detail-title" id="detailTitle">Galle Fort Heritage Villa</h1>
+            <div class="detail-host">
+              <span>Hosted by</span>
+              <img class="detail-host-avatar" src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_2bc44540-0fec-4b94-9f47-722c00c851dd.png&w=120&q=85" alt="Dilani Perera" />
+              <strong>Dilani Perera</strong>
+            </div>
+          </div>
+
+          <div class="detail-stagger" style="transition-delay: 390ms;">
+            <h2 class="detail-about-heading" id="detailAboutHeading">About Galle Fort Heritage Villa</h2>
+            <p class="detail-about-copy" id="detailAboutCopy">
+              Set amid Sri Lanka's sun-warmed heritage quarters and misty emerald hill trails, this residence blends tropical modernist teak architecture with effortless island serenity. Wander past historic ramparts and spice-scented markets at dusk, then return to your lantern-lit veranda as ocean breezes and evening birdsong drift across the garden.
+            </p>
+          </div>
+
+          <div class="booking-card detail-stagger" style="transition-delay: 460ms;">
+            <div class="booking-price" id="detailPrice">$1,300 <span>/night</span></div>
+            <div class="booking-dates-box">
+              <div class="booking-date-col">
+                <div class="booking-date-label">Check In</div>
+                <div class="booking-date-val" id="detailCheckin">Dec 22, 2026</div>
+              </div>
+              <div class="booking-date-col">
+                <div class="booking-date-label">Check Out</div>
+                <div class="booking-date-val" id="detailCheckout">Dec 27, 2026</div>
+              </div>
+            </div>
+            <div class="booking-guests-row">
+              <span class="booking-guests-label">Guests</span>
+              <div class="stepper">
+                <button type="button" class="stepper-btn clickable" id="detailGuestMinus" aria-label="Decrease guests">&minus;</button>
+                <span class="stepper-val" id="detailGuestVal">2</span>
+                <button type="button" class="stepper-btn clickable" id="detailGuestPlus" aria-label="Increase guests">+</button>
+              </div>
+            </div>
+            <button type="button" class="book-now-btn clickable" id="bookNowBtn">Book Now</button>
+          </div>
+
+          <div class="detail-rating-row detail-stagger" style="transition-delay: 530ms;">
+            <div class="rating-score-group">
+              <span class="rating-num">4.8</span>
+              <span class="rating-count">(128 reviews)</span>
+              <span class="stars-row" id="detailRedStars" aria-label="4.8 out of 5 stars"></span>
+            </div>
+            <div class="reviewer-avatars">
+              <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_2bc44540-0fec-4b94-9f47-722c00c851dd.png&w=120&q=85" alt="Reviewer 1" />
+              <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_fee8e948-a5dc-4e86-9ecc-dc8dbce6b660.png&w=120&q=85" alt="Reviewer 2" />
+              <img src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_ce259660-2765-42ee-a5b0-3afee70b11aa.png&w=120&q=85" alt="Reviewer 3" />
+            </div>
+            <button type="button" class="rate-now-btn clickable" id="rateNowBtn">Rate Now</button>
+          </div>
+
+          <div class="detail-stagger" style="transition-delay: 600ms;">
+            <h3 class="amenities-heading">Amenities</h3>
+            <div class="amenities-grid">
+              <div class="amenity-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M1.42 9a16 16 0 0 1 21.16 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><circle cx="12" cy="19.5" r="1" fill="currentColor" /></svg>
+                <span>Wi-Fi</span>
+              </div>
+              <div class="amenity-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8" /><path d="M12 11v11" /><path d="M5 3h14l-1.5 6a5.5 5.5 0 0 1-11 0L5 3Z" /></svg>
+                <span>Personal Bar</span>
+              </div>
+              <div class="amenity-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0" /><path d="M4 14l2-6h12l2 6" /><path d="M12 8V4" /></svg>
+                <span>Private Pier</span>
+              </div>
+              <div class="amenity-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="5" /><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5" /></svg>
+                <span>Superhost</span>
+              </div>
+              <div class="amenity-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2" /><path d="m10 9.5 5 2.5-5 2.5v-5Z" /></svg>
+                <span>Own Cinema</span>
+              </div>
+              <div class="amenity-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16" /><path d="M6 17a6 6 0 0 1 12 0" /><path d="M12 11V8M10 8h4" /><path d="M3 20h18" /></svg>
+                <span>Room Service</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Similar Places to Stay -->
+      <div class="similar-section detail-stagger" style="transition-delay: 670ms;">
+        <h2 class="similar-heading">Similar Places to Stay</h2>
+        <div class="stays-grid" id="similarGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= DATA ================= */
+      const SLIDE_CAPTIONS = [
+        {
+          title: 'Discover Sri Lanka',
+          desc: "Discover Sri Lanka's finest coastal villas and misty tea sanctuaries for you and your family"
+        },
+        {
+          title: 'Places to stay',
+          desc: 'Heritage Galle courtyards, misty Ella bungalows and cliffside ocean pavilions picked for you'
+        },
+        {
+          title: 'Places to go',
+          desc: "Explore through the eyes of Sri Lanka's timeless island adventures"
+        }
+      ];
+
+      const PROPERTIES = [
+        {
+          id: 0,
+          name: 'Galle Fort Heritage Villa',
+          area: 'Galle Fort, Southern Province',
+          price: '$1,150',
+          photo: 'images/stay-1.jpg',
+          about: 'Tucked inside the 17th-century coral-stone ramparts of Galle Fort, this restored Dutch-colonial courtyard villa pairs hand-carved jackwood shutters with whitewashed colonnades. Stroll out to the lighthouse at sunset and cinnamon-scented boutiques before unwinding beneath brass lanterns and frangipani trees.'
+        },
+        {
+          id: 1,
+          name: 'Ella Mist Tea Bungalow',
+          area: 'Ella, Badulla',
+          price: '$920',
+          photo: 'images/stay-2.jpg',
+          about: 'Perched above emerald tea terraces overlooking Ella Gap and the iconic Nine Arch Bridge, this highland planter bungalow features a wrap-around timber veranda, hearth fires, and freshly plucked single-estate Ceylon tea served as mountain mist rolls across the valley.'
+        },
+        {
+          id: 2,
+          name: 'Colombo Lotus Sky Suite',
+          area: 'Colombo 03, Western Province',
+          price: '$185',
+          photo: 'images/stay-3.jpg',
+          about: 'High above Galle Face Green with sweeping views of the Indian Ocean and the glowing Lotus Tower skyline, this architectural sky suite offers tranquil minimalism minutes from Pettah markets, contemporary galleries, and coastal dining.'
+        },
+        {
+          id: 3,
+          name: 'Weligama Cliff Pavilion',
+          area: 'Weligama, Matara',
+          price: '$240',
+          photo: 'images/stay-4.jpg',
+          about: 'Cantilevered over palm-fringed headlands above Weligama Bay, this open-air pavilion frames curved surf swells from a dark-slate infinity pool. Catch dawn waves below the cliff or linger on the lantern-lit deck as twilight paints the southern horizon.'
+        },
+        {
+          id: 4,
+          name: 'Kandy Lakefront Manor',
+          area: 'Kandy, Central Province',
+          price: '$145',
+          photo: 'images/stay-5.jpg',
+          about: 'Overlooking the tranquil waters of Kandy Lake near the Temple of the Sacred Tooth Relic, this heritage wooden manor blends Kandyan fretwork with cool hill-country breezes, cane armchairs, and warm evening oil lamps.'
+        },
+        {
+          id: 5,
+          name: 'Mirissa Palm Cabana',
+          area: 'Mirissa, Southern Coast',
+          price: '$110',
+          photo: 'images/stay-6.jpg',
+          about: 'Steps from golden crescent sands and Coconut Tree Hill, this limewashed coastal cabana opens onto swaying palms and calm turquoise bays—ideal for blue-whale mornings and unhurried sunset swims.'
+        },
+        {
+          id: 6,
+          name: 'Sigiriya Jungle Sanctuary',
+          area: 'Sigiriya, Matale',
+          price: '$880',
+          photo: 'images/stay-7.jpg',
+          about: 'Hidden within the dry-zone forest canopy facing the ancient silhouette of Sigiriya Lion Rock, this serene sanctuary pairs raw stone plunge pools with dawn temple excursions and starlit courtyard dining.'
+        },
+        {
+          id: 7,
+          name: 'Bentota River Residence',
+          area: 'Bentota, Galle District',
+          price: '$1,050',
+          photo: 'images/stay-8.jpg',
+          about: 'Inspired by Sri Lanka’s tropical modernist heritage along the tranquil Bentota River, this serene pavilion bridges lotus-filled courtyards, granite colonnades, and private riverboat journeys through coastal mangroves.'
+        }
+      ];
+
+      /* ================= CUSTOM CURSOR ================= */
+      const cursorDot = document.getElementById('cursorDot');
+      if (window.location.search.includes('rec')) {
+        document.body.classList.add('is-rec');
+      }
+
+      let cursorX = -100;
+      let cursorY = -100;
+      let cursorVisible = false;
+
+      document.addEventListener('pointermove', (e) => {
+        cursorX = e.clientX;
+        cursorY = e.clientY;
+        cursorDot.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0)`;
+        if (!cursorVisible) {
+          cursorVisible = true;
+          cursorDot.classList.add('is-visible');
+        }
+        const clickable = e.target.closest('.clickable, a, button, .stay-card, .rail-thumb, .search-field, .cal-day:not(.is-disabled):not(.is-empty), .detail-thumb');
+        cursorDot.classList.toggle('is-hover', Boolean(clickable));
+      }, { passive: true });
+
+      document.addEventListener('pointerdown', () => {
+        cursorDot.classList.add('is-pressed');
+      });
+
+      document.addEventListener('pointerup', () => {
+        cursorDot.classList.remove('is-pressed');
+      });
+
+      document.addEventListener('mouseleave', () => {
+        cursorVisible = false;
+        cursorDot.classList.remove('is-visible');
+      });
+
+      /* ================= ELEMENTS ================= */
+      const navbar = document.getElementById('navbar');
+      const hero = document.getElementById('hero');
+      const heroSlides = document.getElementById('heroSlides');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const mistBand = document.getElementById('mistBand');
+      const cloudTopWrap = document.getElementById('cloudTopWrap');
+      const cloudBottomBank = document.getElementById('cloudBottomBank');
+      const rail = document.getElementById('rail');
+      const railThumbs = Array.from(document.querySelectorAll('.rail-thumb'));
+      const ringInner = document.getElementById('ringInner');
+      const ringOuter = document.getElementById('ringOuter');
+      const railHalo = document.getElementById('railHalo');
+      const railConnector = document.getElementById('railConnector');
+      const railCaption = document.getElementById('railCaption');
+      const captionTitle = document.getElementById('captionTitle');
+      const captionDesc = document.getElementById('captionDesc');
+      const captionBar = document.getElementById('captionBar');
+
+      /* ================= STATE ================= */
+      let currentSlide = 0;
+      let isWiping = false;
+      let wipeRaf = null;
+      let autoAdvanceTimer = null;
+      let captionTimeout = null;
+      let slideStartTime = performance.now();
+      let pointerNormX = 0;
+      let pointerNormY = 0;
+      let parallaxX = 0;
+      let parallaxY = 0;
+
+      let detailOpen = false;
+      let activeProperty = PROPERTIES[0];
+      const likedIds = new Set();
+
+      // Search & booking state
+      const searchState = {
+        checkin: null,   // Date | null
+        checkout: null,  // Date | null
+        adults: 2,
+        children: 0,
+        viewYear: 2026,
+        viewMonth: 11 // 0-indexed: 11 = December
+      };
+
+      /* ================= EASING ================= */
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      /* ================= RAIL LAYOUT ================= */
+      function layoutRail(activeIdx) {
+        const vw = window.innerWidth;
+        const heroH = hero.offsetHeight || Math.max(window.innerHeight, 680);
+        const railX = 0.855 * vw;
+        const activeSize = Math.min(176, Math.max(90, 0.102 * vw));
+        const inactiveSize = Math.min(84, Math.max(44, 0.05 * vw));
+        const gap = Math.max(12, 0.013 * vw);
+        const totalRailH = activeSize + inactiveSize * 2 + gap * 2;
+        const maxBottom = heroH - Math.max(165, 0.21 * heroH) - 110;
+        const colTop = Math.max(96, Math.min(74 + 0.1 * heroH, maxBottom - totalRailH));
+
+        let yCursor = colTop;
+        let activeCenterY = colTop + activeSize / 2;
+
+        railThumbs.forEach((thumb) => {
+          const targetSlide = Number(thumb.dataset.targetSlide);
+          const isActive = targetSlide === activeIdx;
+          const size = isActive ? activeSize : inactiveSize;
+          const left = railX - size / 2;
+
+          thumb.style.top = `${yCursor}px`;
+          thumb.style.left = `${left}px`;
+          thumb.style.width = `${size}px`;
+          thumb.style.height = `${size}px`;
+          thumb.classList.toggle('is-active', isActive);
+
+          if (isActive) {
+            activeCenterY = yCursor + size / 2;
+          }
+
+          yCursor += size + gap;
+        });
+
+        // Halo 9px outside active thumb
+        const haloSize = activeSize + 18;
+        railHalo.style.width = `${haloSize}px`;
+        railHalo.style.height = `${haloSize}px`;
+        railHalo.style.left = `${railX - haloSize / 2}px`;
+        railHalo.style.top = `${activeCenterY - haloSize / 2}px`;
+
+        // Rings centred on active thumbnail
+        const innerR = activeSize / 2 + 0.042 * vw;
+        const outerR = activeSize / 2 + 0.088 * vw;
+
+        ringInner.style.width = `${innerR * 2}px`;
+        ringInner.style.height = `${innerR * 2}px`;
+        ringInner.style.left = `${railX - innerR}px`;
+        ringInner.style.top = `${activeCenterY - innerR}px`;
+
+        ringOuter.style.width = `${outerR * 2}px`;
+        ringOuter.style.height = `${outerR * 2}px`;
+        ringOuter.style.left = `${railX - outerR}px`;
+        ringOuter.style.top = `${activeCenterY - outerR}px`;
+
+        // Connector line bridges cleanly past the outer ring so caption stays outside rings
+        const connGap = 0.012 * vw;
+        const connRight = railX - activeSize / 2 - connGap;
+        const connLeft = railX - outerR - Math.max(24, 0.022 * vw);
+        const connLen = Math.max(44, connRight - connLeft);
+
+        railConnector.style.width = `${connLen}px`;
+        railConnector.style.left = `${connLeft}px`;
+        railConnector.style.top = `${activeCenterY - 1.5}px`;
+
+        // Caption block anchored cleanly outside the outer ring
+        const capRightGap = Math.max(18, 0.016 * vw);
+        const capRight = vw - (connLeft - capRightGap);
+        const barH = Math.max(84, 0.062 * vw);
+
+        railCaption.style.top = `${activeCenterY}px`;
+        railCaption.style.right = `${capRight}px`;
+        captionBar.style.height = `${barH}px`;
+      }
+
+      /* ================= SLIDE WIPE TRANSITION ================= */
+      function finishActiveWipe() {
+        if (wipeRaf) {
+          cancelAnimationFrame(wipeRaf);
+          wipeRaf = null;
+        }
+        isWiping = false;
+        mistBand.style.opacity = '0';
+        slides.forEach((s, idx) => {
+          s.style.webkitMaskImage = '';
+          s.style.maskImage = '';
+          s.classList.remove('is-under', 'is-over', 'is-current', 'words-in');
+          const p = s.querySelector('.slide-photo');
+          if (idx === currentSlide) {
+            s.classList.add('is-current', 'words-in');
+            if (p) p.style.transform = 'scale(1.04)';
+          } else {
+            if (p) p.style.transform = 'scale(1.04)';
+          }
+        });
+      }
+
+      function goToSlide(nextIdx) {
+        if (nextIdx === currentSlide && !isWiping) return;
+        if (isWiping) {
+          if (nextIdx === currentSlide) return;
+          finishActiveWipe();
+        }
+
+        const prevIdx = currentSlide;
+        currentSlide = nextIdx;
+        isWiping = true;
+
+        clearTimeout(captionTimeout);
+        scheduleAutoAdvance();
+
+        // Hide connector and caption immediately
+        railConnector.classList.remove('is-visible');
+        railCaption.classList.remove('is-visible');
+
+        // Re-layout rail so thumbnails & rings glide over .9s
+        layoutRail(nextIdx);
+
+        // Prepare slides stacking
+        slides.forEach((s, idx) => {
+          s.classList.remove('is-under', 'is-over', 'is-current', 'words-in');
+          s.style.maskImage = '';
+          s.style.webkitMaskImage = '';
+          if (idx === prevIdx) {
+            s.classList.add('is-under');
+          } else if (idx === nextIdx) {
+            s.classList.add('is-over', 'words-in');
+          }
+        });
+
+        const outgoingEl = slides[prevIdx];
+        const incomingEl = slides[nextIdx];
+        const outgoingPhoto = outgoingEl.querySelector('.slide-photo');
+        const incomingPhoto = incomingEl.querySelector('.slide-photo');
+
+        const duration = 1250;
+        const start = performance.now();
+
+        // Reveal caption & connector after 650ms
+        captionTimeout = setTimeout(() => {
+          captionTitle.textContent = SLIDE_CAPTIONS[nextIdx].title;
+          captionDesc.textContent = SLIDE_CAPTIONS[nextIdx].desc;
+          railConnector.classList.add('is-visible');
+          railCaption.classList.add('is-visible');
+        }, 650);
+
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const p = easeInOutCubic(t);
+
+          // Moving linear-gradient mask (to left)
+          const edgeEnd = p * 135;
+          const opaqueStart = edgeEnd - 35;
+          const mid = opaqueStart + 17.5;
+          const maskStr = `linear-gradient(to left, rgba(0,0,0,1) ${opaqueStart}%, rgba(0,0,0,0.6) ${mid}%, rgba(0,0,0,0) ${edgeEnd}%)`;
+          incomingEl.style.webkitMaskImage = maskStr;
+          incomingEl.style.maskImage = maskStr;
+
+          // Incoming photo: scale 1.12 -> 1.04, X +2% -> 0%
+          const inScale = 1.12 - 0.08 * p;
+          const inX = 2 * (1 - p);
+          incomingPhoto.style.transform = `translate3d(${inX}%, 0, 0) scale(${inScale})`;
+
+          // Outgoing photo: scale 1.04 -> 1.09, X 0% -> -2%
+          const outScale = 1.04 + 0.05 * p;
+          const outX = -2 * p;
+          outgoingPhoto.style.transform = `translate3d(${outX}%, 0, 0) scale(${outScale})`;
+
+          // Mist band riding along wipe edge
+          const edgeLeftPct = 100 - mid;
+          mistBand.style.left = `calc(${edgeLeftPct}% - 17vw)`;
+          mistBand.style.opacity = (Math.sin(Math.PI * t) * 0.95).toFixed(3);
+
+          if (t < 1) {
+            wipeRaf = requestAnimationFrame(step);
+          } else {
+            isWiping = false;
+            slideStartTime = performance.now();
+            mistBand.style.opacity = '0';
+            incomingEl.style.webkitMaskImage = '';
+            incomingEl.style.maskImage = '';
+            incomingEl.classList.remove('is-over');
+            incomingEl.classList.add('is-current');
+            outgoingEl.classList.remove('is-under');
+            outgoingPhoto.style.transform = 'scale(1.04)';
+          }
+        }
+
+        wipeRaf = requestAnimationFrame(step);
+      }
+
+      function scheduleAutoAdvance() {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = setTimeout(() => {
+          if (!detailOpen) {
+            goToSlide((currentSlide + 1) % 3);
+          } else {
+            scheduleAutoAdvance();
+          }
+        }, 5200);
+      }
+
+      railThumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+          const target = Number(thumb.dataset.targetSlide);
+          goToSlide(target);
+        });
+      });
+
+      /* ================= KEN BURNS + PARALLAX LOOP ================= */
+      hero.addEventListener('pointermove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        pointerNormX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        pointerNormY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      }, { passive: true });
+
+      hero.addEventListener('pointerleave', () => {
+        pointerNormX = 0;
+        pointerNormY = 0;
+      });
+
+      function tickKenBurns(now) {
+        parallaxX += (pointerNormX * -0.6 - parallaxX) * 0.06;
+        parallaxY += (pointerNormY * -0.5 - parallaxY) * 0.06;
+
+        if (!isWiping && !detailOpen) {
+          const elapsedSec = Math.min(12, Math.max(0, (now - slideStartTime) / 1000));
+          const kbScale = 1.04 + elapsedSec * 0.0035;
+          const activePhoto = slides[currentSlide].querySelector('.slide-photo');
+          if (activePhoto) {
+            activePhoto.style.transform = `translate3d(${parallaxX.toFixed(3)}%, ${parallaxY.toFixed(3)}%, 0) scale(${kbScale.toFixed(5)})`;
+          }
+        }
+        requestAnimationFrame(tickKenBurns);
+      }
+      requestAnimationFrame(tickKenBurns);
+
+      /* ================= SCROLL CHOREOGRAPHY ================= */
+      function updateScrollEffects() {
+        const sy = window.scrollY || window.pageYOffset || 0;
+        const vh = window.innerHeight || 800;
+
+        // Navbar solid state past 30% vh (or when detail page is open)
+        const shouldSolid = detailOpen || sy > vh * 0.3;
+        navbar.classList.toggle('is-solid', shouldSolid);
+
+        // Hero parallax & clouds
+        heroSlides.style.transform = `translate3d(0, ${(0.42 * sy).toFixed(1)}px, 0)`;
+
+        const cloudScale = 1 + 0.35 * (sy / vh);
+        cloudBottomBank.style.transform = `translate3d(0, ${(-0.38 * sy).toFixed(1)}px, 0) scale(${cloudScale.toFixed(4)})`;
+
+        const topCloudOp = Math.min(1, Math.max(0, sy / (0.45 * vh)));
+        cloudTopWrap.style.opacity = topCloudOp.toFixed(3);
+        cloudTopWrap.style.transform = `translate3d(0, ${(-0.22 * sy).toFixed(1)}px, 0)`;
+
+        const railOp = Math.max(0, 1 - sy / (0.5 * vh));
+        rail.style.transform = `translate3d(0, ${(0.2 * sy).toFixed(1)}px, 0)`;
+        rail.style.opacity = railOp.toFixed(3);
+      }
+
+      window.addEventListener('scroll', updateScrollEffects, { passive: true });
+      window.addEventListener('resize', () => {
+        layoutRail(currentSlide);
+        updateScrollEffects();
+      });
+
+      /* ================= INTRO SEQUENCE ================= */
+      layoutRail(0);
+
+      setTimeout(() => {
+        hero.classList.add('is-ready');
+        slides[0].classList.add('words-in');
+        const firstWords = slides[0].querySelectorAll('.word-inner');
+        firstWords.forEach((w, i) => {
+          w.style.transitionDelay = `${i * 90}ms`;
+        });
+        // Clear stagger delays after intro so subsequent slides stay crisp
+        setTimeout(() => {
+          firstWords.forEach((w) => { w.style.transitionDelay = ''; });
+        }, 1400);
+      }, 250);
+
+      // Thumbnails scale 0 -> 1, staggered 140ms from 350ms
+      railThumbs.forEach((thumb, i) => {
+        setTimeout(() => {
+          thumb.classList.add('is-shown');
+        }, 350 + i * 140);
+      });
+
+      // Caption reveals after 900ms
+      setTimeout(() => {
+        railConnector.classList.add('is-visible');
+        railCaption.classList.add('is-visible');
+      }, 900);
+
+      scheduleAutoAdvance();
+
+      /* ================= SEARCH BAR & POPOVERS ================= */
+      const searchFields = Array.from(document.querySelectorAll('.search-field'));
+      const fieldCheckin = document.getElementById('fieldCheckin');
+      const fieldCheckout = document.getElementById('fieldCheckout');
+      const fieldVisitors = document.getElementById('fieldVisitors');
+      const checkinSub = document.getElementById('checkinSub');
+      const checkoutSub = document.getElementById('checkoutSub');
+      const visitorsSub = document.getElementById('visitorsSub');
+      const calendarPopover = document.getElementById('calendarPopover');
+      const visitorsPopover = document.getElementById('visitorsPopover');
+      const calMonthLabel = document.getElementById('calMonthLabel');
+      const calDaysGrid = document.getElementById('calDaysGrid');
+      const calPrev = document.getElementById('calPrev');
+      const calNext = document.getElementById('calNext');
+      const adultsVal = document.getElementById('adultsVal');
+      const childrenVal = document.getElementById('childrenVal');
+      const searchSend = document.getElementById('searchSend');
+
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+      function formatShortDate(d) {
+        return `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}`;
+      }
+
+      function formatFullDate(d) {
+        return `${MONTHS_SHORT[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+      }
+
+      function sameDay(a, b) {
+        return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+      }
+
+      function setActiveSearchField(el) {
+        searchFields.forEach((f) => f.classList.remove('is-active'));
+        if (el) el.classList.add('is-active');
+      }
+
+      function openPopover(type) {
+        calendarPopover.classList.toggle('is-open', type === 'calendar');
+        visitorsPopover.classList.toggle('is-open', type === 'visitors');
+      }
+
+      function renderCalendar() {
+        const y = searchState.viewYear;
+        const m = searchState.viewMonth;
+        calMonthLabel.textContent = `${MONTHS_LONG[m]} ${y}`;
+
+        const firstDay = new Date(y, m, 1);
+        // Monday first: Sunday (0) -> 6, Monday (1) -> 0
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+        calDaysGrid.innerHTML = '';
+
+        for (let i = 0; i < startOffset; i++) {
+          const empty = document.createElement('span');
+          empty.className = 'cal-day is-empty';
+          calDaysGrid.appendChild(empty);
+        }
+
+        const pickingCheckout = Boolean(searchState.checkin && !searchState.checkout);
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateObj = new Date(y, m, day);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cal-day clickable';
+          btn.textContent = day;
+
+          const isStart = sameDay(dateObj, searchState.checkin);
+          const isEnd = sameDay(dateObj, searchState.checkout);
+          const isInRange =
+            searchState.checkin &&
+            searchState.checkout &&
+            dateObj > searchState.checkin &&
+            dateObj < searchState.checkout;
+
+          const isBeforeCheckin = pickingCheckout && dateObj < searchState.checkin;
+
+          if (isStart || isEnd) btn.classList.add('is-edge');
+          else if (isInRange) btn.classList.add('is-in-range');
+
+          if (isBeforeCheckin) btn.classList.add('is-disabled');
+
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!searchState.checkin || (searchState.checkin && searchState.checkout)) {
+              searchState.checkin = dateObj;
+              searchState.checkout = null;
+              checkinSub.textContent = formatShortDate(dateObj);
+              checkinSub.classList.add('has-value');
+              checkoutSub.textContent = 'Add date';
+              checkoutSub.classList.remove('has-value');
+              setActiveSearchField(fieldCheckout);
+              renderCalendar();
+            } else if (dateObj >= searchState.checkin) {
+              if (sameDay(dateObj, searchState.checkin)) return;
+              searchState.checkout = dateObj;
+              checkoutSub.textContent = formatShortDate(dateObj);
+              checkoutSub.classList.add('has-value');
+              renderCalendar();
+              syncDetailBookingDates();
+              // Automatically open Visitors popover
+              setTimeout(() => {
+                setActiveSearchField(fieldVisitors);
+                openPopover('visitors');
+              }, 160);
+            }
+          });
+
+          calDaysGrid.appendChild(btn);
+        }
+      }
+
+      calPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        searchState.viewMonth -= 1;
+        if (searchState.viewMonth < 0) {
+          searchState.viewMonth = 11;
+          searchState.viewYear -= 1;
+        }
+        renderCalendar();
+      });
+
+      calNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        searchState.viewMonth += 1;
+        if (searchState.viewMonth > 11) {
+          searchState.viewMonth = 0;
+          searchState.viewYear += 1;
+        }
+        renderCalendar();
+      });
+
+      function updateGuestUI() {
+        adultsVal.textContent = searchState.adults;
+        childrenVal.textContent = searchState.children;
+        const total = searchState.adults + searchState.children;
+        visitorsSub.textContent = total === 1 ? '1 guest' : `${total} guests`;
+        visitorsSub.classList.add('has-value');
+        document.getElementById('detailGuestVal').textContent = total;
+      }
+
+      document.querySelectorAll('[data-guest-type]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const type = btn.dataset.guestType;
+          const delta = Number(btn.dataset.delta);
+          if (type === 'adults') {
+            searchState.adults = Math.max(1, Math.min(12, searchState.adults + delta));
+          } else {
+            searchState.children = Math.max(0, Math.min(10, searchState.children + delta));
+          }
+          updateGuestUI();
+        });
+      });
+
+      searchFields.forEach((field) => {
+        field.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setActiveSearchField(field);
+          const kind = field.dataset.field;
+          if (kind === 'checkin' || kind === 'checkout') {
+            renderCalendar();
+            openPopover('calendar');
+          } else if (kind === 'visitors') {
+            openPopover('visitors');
+          } else {
+            openPopover(null);
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#searchBar')) {
+          openPopover(null);
+        }
+      });
+
+      searchSend.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPopover(null);
+        document.getElementById('stays').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      renderCalendar();
+
+      /* ================= STAYS CARDS ================= */
+      const staysGrid = document.getElementById('staysGrid');
+      const similarGrid = document.getElementById('similarGrid');
+
+      const STAR_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="#f7c325"><path d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.6L12 17.3 6.1 20.5l1.2-6.6L2.5 9.3l6.6-.9L12 2.4Z"/></svg>';
+      const RED_STAR_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#ff4d5e"><path d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.6L12 17.3 6.1 20.5l1.2-6.6L2.5 9.3l6.6-.9L12 2.4Z"/></svg>';
+
+      document.getElementById('detailRedStars').innerHTML = RED_STAR_SVG.repeat(5);
+
+      function buildCard(prop, colIndex, immediate) {
+        const card = document.createElement('article');
+        card.className = 'stay-card clickable' + (immediate ? ' is-in' : '');
+        card.dataset.propId = prop.id;
+        card.style.transitionDelay = immediate ? '0ms' : `${(colIndex % 4) * 90}ms`;
+
+        const isLiked = likedIds.has(prop.id);
+
+        card.innerHTML = `
+          <img class="stay-card-img" src="${prop.photo}" alt="${prop.name}" loading="lazy" />
+          <div class="stay-card-grad"></div>
+          <div class="stay-price-pill">${prop.price}<span>/night</span></div>
+          <button type="button" class="heart-btn clickable ${isLiked ? 'is-liked' : ''}" aria-label="Favorite ${prop.name}">
+            <svg viewBox="0 0 24 24"><path d="M12 20.4s-7-4.5-9.2-8.7C1 8.3 2.9 4.5 6.8 4.5c2.2 0 3.9 1.2 5.2 2.9 1.3-1.7 3-2.9 5.2-2.9 3.9 0 5.8 3.8 4 7.2C19 15.9 12 20.4 12 20.4Z"/></svg>
+          </button>
+          <div class="stay-card-info">
+            <h3 class="stay-card-name">${prop.name}</h3>
+            <div class="stay-card-loc">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>${prop.area}</span>
+            </div>
+            <div class="stay-card-rating">
+              <span class="stars-row">${STAR_SVG.repeat(5)}</span>
+              <span>4,8</span>
+            </div>
+          </div>
+        `;
+
+        const heartBtn = card.querySelector('.heart-btn');
+        heartBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleLike(prop.id, heartBtn);
+        });
+
+        card.addEventListener('click', () => {
+          openPropertyDetail(prop, card.querySelector('.stay-card-img'));
+        });
+
+        return card;
+      }
+
+      function syncAllHearts() {
+        document.querySelectorAll('.stay-card').forEach((card) => {
+          const id = Number(card.dataset.propId);
+          const hb = card.querySelector('.heart-btn');
+          if (hb) hb.classList.toggle('is-liked', likedIds.has(id));
+        });
+        if (activeProperty) {
+          detailHeartBtn.classList.toggle('is-liked', likedIds.has(activeProperty.id));
+        }
+      }
+
+      function toggleLike(id, btnEl) {
+        if (likedIds.has(id)) {
+          likedIds.delete(id);
+        } else {
+          likedIds.add(id);
+        }
+        syncAllHearts();
+        if (btnEl) {
+          btnEl.classList.remove('is-pop');
+          void btnEl.offsetWidth;
+          btnEl.classList.add('is-pop');
+        }
+      }
+
+      PROPERTIES.forEach((prop, idx) => {
+        staysGrid.appendChild(buildCard(prop, idx, false));
+      });
+
+      // Scroll-in entrance for cards
+      const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            setTimeout(() => {
+              entry.target.style.transitionDelay = '0ms';
+            }, 900);
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('#staysGrid .stay-card').forEach((c) => cardObserver.observe(c));
+
+      /* ================= DETAIL PAGE & SHARED-ELEMENT FLIGHT ================= */
+      const detailPage = document.getElementById('detailPage');
+      const detailPhotoWrap = document.getElementById('detailPhotoWrap');
+      const detailImgLow = document.getElementById('detailImgLow');
+      const detailImgHigh = document.getElementById('detailImgHigh');
+      const detailHeartBtn = document.getElementById('detailHeartBtn');
+      const detailTitle = document.getElementById('detailTitle');
+      const detailAboutHeading = document.getElementById('detailAboutHeading');
+      const detailAboutCopy = document.getElementById('detailAboutCopy');
+      const detailPrice = document.getElementById('detailPrice');
+      const crumbCurrent = document.getElementById('crumbCurrent');
+      const detailCheckin = document.getElementById('detailCheckin');
+      const detailCheckout = document.getElementById('detailCheckout');
+      const detailGuestVal = document.getElementById('detailGuestVal');
+      const detailGuestMinus = document.getElementById('detailGuestMinus');
+      const detailGuestPlus = document.getElementById('detailGuestPlus');
+      const bookNowBtn = document.getElementById('bookNowBtn');
+      const rateNowBtn = document.getElementById('rateNowBtn');
+
+      function syncDetailBookingDates() {
+        detailCheckin.textContent = searchState.checkin ? formatFullDate(searchState.checkin) : 'Dec 22, 2026';
+        detailCheckout.textContent = searchState.checkout ? formatFullDate(searchState.checkout) : 'Dec 27, 2026';
+      }
+
+      detailGuestMinus.addEventListener('click', () => {
+        const cur = searchState.adults + searchState.children;
+        if (cur > 1) {
+          if (searchState.children > 0 && searchState.adults === 1) {
+            searchState.children -= 1;
+          } else if (searchState.adults > 1) {
+            searchState.adults -= 1;
+          } else if (searchState.children > 0) {
+            searchState.children -= 1;
+          }
+          updateGuestUI();
+        }
+      });
+
+      detailGuestPlus.addEventListener('click', () => {
+        const cur = searchState.adults + searchState.children;
+        if (cur < 16) {
+          searchState.adults += 1;
+          updateGuestUI();
+        }
+      });
+
+      bookNowBtn.addEventListener('click', () => {
+        bookNowBtn.classList.add('is-booked');
+        bookNowBtn.textContent = 'Booked \u2713';
+      });
+
+      rateNowBtn.addEventListener('click', () => {
+        rateNowBtn.textContent = 'Thank you \u2605';
+      });
+
+      detailHeartBtn.addEventListener('click', () => {
+        toggleLike(activeProperty.id, detailHeartBtn);
+      });
+
+      document.querySelectorAll('.detail-thumb').forEach((thumbEl) => {
+        thumbEl.addEventListener('click', () => {
+          const img = thumbEl.querySelector('img');
+          if (!img || !activeProperty) return;
+          const clickedHigh = img.src.replace('w=500', 'w=1400');
+          const propHigh = activeProperty.photo.replace('w=700', 'w=1400');
+          const isRestoring = detailImgHigh.src === clickedHigh;
+          const nextSrc = isRestoring ? propHigh : clickedHigh;
+          detailImgLow.src = isRestoring ? activeProperty.photo : img.src;
+          detailImgHigh.classList.remove('is-loaded');
+          detailImgHigh.src = nextSrc;
+          detailImgHigh.onload = () => detailImgHigh.classList.add('is-loaded');
+        });
+      });
+
+      function populateDetail(prop) {
+        activeProperty = prop;
+        const highUrl = prop.photo.replace('w=700', 'w=1400');
+
+        detailTitle.textContent = prop.name;
+        detailAboutHeading.textContent = `About ${prop.name}`;
+        detailAboutCopy.textContent = prop.about;
+        detailPrice.innerHTML = `${prop.price} <span>/night</span>`;
+        crumbCurrent.textContent = `${prop.name}, ${prop.area}`;
+        detailHeartBtn.classList.toggle('is-liked', likedIds.has(prop.id));
+
+        bookNowBtn.classList.remove('is-booked');
+        bookNowBtn.textContent = 'Book Now';
+        rateNowBtn.textContent = 'Rate Now';
+
+        syncDetailBookingDates();
+        detailGuestVal.textContent = searchState.adults + searchState.children;
+
+        detailImgLow.src = prop.photo;
+        detailImgLow.alt = prop.name;
+        detailImgHigh.classList.remove('is-loaded');
+        detailImgHigh.src = highUrl;
+        detailImgHigh.alt = prop.name;
+        if (detailImgHigh.complete) {
+          detailImgHigh.classList.add('is-loaded');
+        } else {
+          detailImgHigh.onload = () => {
+            detailImgHigh.classList.add('is-loaded');
+          };
+        }
+
+        // Similar places (4 other properties)
+        similarGrid.innerHTML = '';
+        const others = PROPERTIES.filter((p) => p.id !== prop.id).slice(0, 4);
+        others.forEach((other, i) => {
+          similarGrid.appendChild(buildCard(other, i, true));
+        });
+      }
+
+      function openPropertyDetail(prop, sourceImgEl) {
+        const startRect = sourceImgEl.getBoundingClientRect();
+
+        populateDetail(prop);
+
+        detailOpen = true;
+        detailPage.scrollTop = 0;
+        detailPhotoWrap.classList.add('is-hidden-for-flight');
+        detailPage.classList.remove('is-revealed');
+        detailPage.classList.add('is-open');
+        detailPage.setAttribute('aria-hidden', 'false');
+        navbar.classList.add('is-solid');
+
+        // Measure target rectangle immediately after detailPage becomes visible in layout
+        requestAnimationFrame(() => {
+          const endRect = detailPhotoWrap.getBoundingClientRect();
+
+          // Create flying clone using cached w=700 photo
+          const clone = document.createElement('img');
+          clone.src = prop.photo;
+          clone.className = 'flight-clone';
+          clone.style.top = `${startRect.top}px`;
+          clone.style.left = `${startRect.left}px`;
+          clone.style.width = `${startRect.width}px`;
+          clone.style.height = `${startRect.height}px`;
+          clone.style.borderRadius = '12px';
+          document.body.appendChild(clone);
+
+          // Trigger staggered detail blocks
+          requestAnimationFrame(() => {
+            detailPage.classList.add('is-revealed');
+          });
+
+          const duration = 900;
+          const startTime = performance.now();
+
+          function flyStep(now) {
+            const t = Math.min(1, (now - startTime) / duration);
+            const p = easeInOutCubic(t);
+
+            const curTop = startRect.top + (endRect.top - startRect.top) * p;
+            const curLeft = startRect.left + (endRect.left - startRect.left) * p;
+            const curW = startRect.width + (endRect.width - startRect.width) * p;
+            const curH = startRect.height + (endRect.height - startRect.height) * p;
+            const curR = 12 + (10 - 12) * p;
+
+            clone.style.top = `${curTop}px`;
+            clone.style.left = `${curLeft}px`;
+            clone.style.width = `${curW}px`;
+            clone.style.height = `${curH}px`;
+            clone.style.borderRadius = `${curR}px`;
+
+            if (t < 1) {
+              requestAnimationFrame(flyStep);
+            } else {
+              detailPhotoWrap.classList.remove('is-hidden-for-flight');
+              clone.remove();
+            }
+          }
+
+          requestAnimationFrame(flyStep);
+        });
+      }
+
+      function closePropertyDetail(scrollToTop) {
+        if (!detailOpen) {
+          if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        detailOpen = false;
+        detailPage.classList.remove('is-open', 'is-revealed');
+        detailPage.setAttribute('aria-hidden', 'true');
+        updateScrollEffects();
+        if (scrollToTop) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      /* ================= NAV & HOME LINKS ================= */
+      document.getElementById('navLogo').addEventListener('click', () => {
+        closePropertyDetail(true);
+      });
+
+      document.getElementById('crumbHome').addEventListener('click', () => {
+        closePropertyDetail(false);
+      });
+
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const target = link.dataset.nav;
+          if (!target) return;
+          e.preventDefault();
+          if (detailOpen) closePropertyDetail(false);
+          if (target === 'wheretogo') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            goToSlide(2);
+          } else {
+            document.getElementById('stays').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      const navMenuBtn = document.getElementById('navMenuBtn');
+      const navMenuPopover = document.getElementById('navMenuPopover');
+      navMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navMenuPopover.classList.toggle('is-open');
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-right')) {
+          navMenuPopover.classList.remove('is-open');
+        }
+      });
+      document.querySelectorAll('[data-menu-nav]').forEach((item) => {
+        item.addEventListener('click', (e) => {
+          e.preventDefault();
+          navMenuPopover.classList.remove('is-open');
+          if (detailOpen) closePropertyDetail(false);
+          if (item.dataset.menuNav === 'wheretogo') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            goToSlide(2);
+          } else {
+            document.getElementById('stays').scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      document.getElementById('seeAllBtn').addEventListener('click', () => {
+        const firstCard = staysGrid.querySelector('.stay-card');
+        if (firstCard) {
+          openPropertyDetail(PROPERTIES[0], firstCard.querySelector('.stay-card-img'));
+        }
+      });
+
+      document.getElementById('navVisitors').addEventListener('click', () => {
+        if (detailOpen) closePropertyDetail(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => {
+          setActiveSearchField(fieldVisitors);
+          openPopover('visitors');
+        }, 350);
+      });
+    })();
+  </script>
+  <script type="module" src="guest-auth.js"></script>
+</body>
+</html>

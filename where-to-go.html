@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceylon Travel — Where to Go in Sri Lanka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --peach: #f7d9c6;
+      --peach-mid: #fbe7da;
+      --peach-end: #fdf0e7;
+      --ink: #1d1a1c;
+      --muted: #5c5156;
+      --light-muted: #8a7f83;
+      --orange: #f39419;
+      --star-yellow: #f7c325;
+      --heart-red: #ff4d5e;
+      --ease: cubic-bezier(.65, 0, .35, 1);
+      --out: cubic-bezier(.16, 1, .3, 1);
+      --pad-x: clamp(20px, 7.5vw, 150px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      cursor: none !important;
+    }
+
+    html {
+      background: #f7d9c6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f7d9c6 0, #f7d9c6 95vh, #fbe7da 165vh, #fdf0e7 100%);
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ================= CUSTOM CURSOR ================= */
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 26px;
+      height: 26px;
+      margin: -13px 0 0 -13px;
+      border-radius: 50%;
+      background: rgba(72, 62, 68, .55);
+      border: 0 solid rgba(20, 16, 18, .9);
+      pointer-events: none;
+      z-index: 99999;
+      opacity: 0;
+      will-change: transform, width, height, margin;
+      transition:
+        width .25s var(--out),
+        height .25s var(--out),
+        margin .25s var(--out),
+        background-color .25s var(--out),
+        border-width .25s var(--out),
+        opacity .2s ease;
+    }
+
+    .cursor-dot.is-visible { opacity: 1; }
+
+    .cursor-dot.is-hover {
+      width: 38px;
+      height: 38px;
+      margin: -19px 0 0 -19px;
+      background: rgba(72, 62, 68, .35);
+    }
+
+    .cursor-dot.is-pressed {
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      background: transparent;
+      border-width: 5px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 74px;
+      padding: 0 var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 200;
+      color: rgba(255, 255, 255, .94);
+      background: transparent;
+      border-bottom: 1px solid rgba(255, 255, 255, .28);
+      transition:
+        background-color .5s var(--ease),
+        color .5s var(--ease),
+        border-color .5s var(--ease),
+        backdrop-filter .5s var(--ease);
+    }
+
+    .nav.is-solid {
+      background: rgba(247, 217, 198, .86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--ink);
+      border-bottom-color: rgba(29, 26, 28, .08);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-weight: 300;
+      font-size: 26px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 42px;
+      background: currentColor;
+      opacity: .45;
+      margin: 0 28px;
+      flex-shrink: 0;
+    }
+
+    .nav-visitors {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 2.6vw, 40px);
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 14.5px;
+      font-weight: 400;
+      letter-spacing: .01em;
+      padding: 6px 0;
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1.5px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform .36s var(--ease);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .nav-link.is-active {
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+    }
+
+    .nav-route-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .45);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+
+    .nav.is-solid .nav-route-pill {
+      border-color: rgba(29, 26, 28, .22);
+    }
+
+    .nav-route-pill:hover {
+      background: rgba(255, 255, 255, .14);
+    }
+
+    .nav.is-solid .nav-route-pill:hover {
+      background: rgba(29, 26, 28, .06);
+    }
+
+    .route-count-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 8px 5px 10px;
+      border: 1.5px solid currentColor;
+      border-radius: 9px;
+      transition: background-color .25s ease;
+    }
+
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, .12);
+    }
+
+    .nav.is-solid .nav-pill:hover {
+      background: rgba(29, 26, 28, .06);
+    }
+
+    .nav-user-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-user-circle svg {
+      color: #6b5258;
+    }
+
+    .nav.is-solid .nav-user-circle svg {
+      color: #f7d9c6;
+    }
+
+    .nav-menu-popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 220px;
+      background: rgba(255, 255, 255, .96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 24px 54px rgba(50, 26, 24, .22);
+      border: 1px solid rgba(29, 26, 28, .07);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px) scale(.97);
+      transition: opacity .24s var(--out), transform .24s var(--out);
+      z-index: 250;
+    }
+
+    .nav-menu-popover.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .nav-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color .2s ease;
+    }
+
+    .nav-menu-item:hover {
+      background: rgba(247, 217, 198, .55);
+    }
+
+    .nav-menu-item.is-current {
+      background: rgba(243, 148, 25, .14);
+      color: #b76704;
+      font-weight: 600;
+    }
+
+    /* ================= HERO ================= */
+    .wtg-hero {
+      position: relative;
+      width: 100%;
+      height: 78vh;
+      min-height: 560px;
+      max-height: 800px;
+      overflow: hidden;
+      background: #4e3b43;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .wtg-hero-photo {
+      position: absolute;
+      inset: -3%;
+      background-image: url('images/hero-3.jpg');
+      background-size: cover;
+      background-position: center 42%;
+      transform: scale(1.05);
+      transition: transform 1.6s var(--out);
+    }
+
+    .wtg-hero.is-ready .wtg-hero-photo {
+      transform: scale(1);
+    }
+
+    .wtg-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(44, 30, 36, .52) 0%, rgba(44, 30, 36, .18) 46%, rgba(247, 217, 198, .92) 94%, #f7d9c6 100%);
+      pointer-events: none;
+    }
+
+    .wtg-hero-inner {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      padding: 0 var(--pad-x) 136px;
+    }
+
+    .wtg-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, .36);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .8s var(--out), transform .8s var(--out);
+    }
+
+    .wtg-hero.is-ready .wtg-eyebrow {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .wtg-hero-title {
+      font-family: 'Urbanist', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: clamp(38px, 6.4vw, 96px);
+      line-height: .92;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      max-width: 980px;
+    }
+
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding-bottom: 0.04em;
+      margin-bottom: -0.04em;
+    }
+
+    .word-inner {
+      display: inline-block;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .98) 0%, rgba(255, 255, 255, .88) 45%, rgba(255, 255, 255, .36) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      transform: translateY(105%);
+      transition: transform 1.1s var(--out);
+    }
+
+    .wtg-hero.is-ready .word-inner {
+      transform: translateY(0%);
+    }
+
+    .wtg-hero-sub {
+      max-width: 620px;
+      font-size: clamp(14.5px, 1.25vw, 17px);
+      line-height: 1.6;
+      color: rgba(29, 26, 28, .88);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .9s var(--out) .22s, transform .9s var(--out) .22s;
+    }
+
+    .wtg-hero.is-ready .wtg-hero-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= SEASON & REGION FINDER BAR ================= */
+    .finder-wrap {
+      position: relative;
+      z-index: 25;
+      margin: -72px auto 44px;
+      padding: 0 var(--pad-x);
+    }
+
+    .finder-bar {
+      background: rgba(255, 255, 255, .88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 26px;
+      padding: 12px 16px;
+      box-shadow: 0 20px 50px rgba(85, 42, 35, .14), 0 0 0 1px rgba(255, 255, 255, .65);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .finder-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .finder-chip {
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background-color .25s ease, color .25s ease;
+      white-space: nowrap;
+    }
+
+    .finder-chip:hover {
+      background: rgba(247, 217, 198, .65);
+      color: var(--ink);
+    }
+
+    .finder-chip.is-active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .season-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid rgba(29, 26, 28, .1);
+      border-radius: 999px;
+      padding: 8px 16px;
+    }
+
+    .season-select-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--light-muted);
+      white-space: nowrap;
+    }
+
+    .season-select {
+      border: 0;
+      outline: none;
+      background: transparent;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ================= DESTINATIONS GRID ================= */
+    .dest-section {
+      padding: 0 var(--pad-x) 76px;
+    }
+
+    .dest-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .dest-heading {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(28px, 2.5vw, 38px);
+      line-height: 1.15;
+    }
+
+    .dest-count-note {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(14px, 2.2vw, 30px);
+    }
+
+    .dest-card {
+      position: relative;
+      aspect-ratio: 203 / 268;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(110, 60, 50, .16);
+      background: #e6c6b5;
+      transition: transform .45s var(--out), box-shadow .4s var(--out);
+    }
+
+    .dest-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px rgba(110, 60, 50, .25);
+    }
+
+    .dest-card-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--out);
+    }
+
+    .dest-card:hover .dest-card-img {
+      transform: scale(1.07);
+    }
+
+    .dest-card-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 12, 14, .06) 36%, rgba(20, 12, 14, .82) 100%);
+      pointer-events: none;
+    }
+
+    .dest-badge-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      background: rgba(255, 255, 255, .86);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      z-index: 2;
+    }
+
+    .pin-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .14);
+      transition: transform .28s var(--out), background-color .25s ease, color .25s ease;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pin-btn.is-pinned {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .dest-card-info {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      color: #fff;
+      z-index: 2;
+    }
+
+    .dest-card-name {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .dest-card-loc {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      opacity: .9;
+      margin-bottom: 6px;
+    }
+
+    .dest-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fde3be;
+    }
+
+    /* ================= ITINERARY PLANNER SECTION ================= */
+    .itinerary-section {
+      margin: 0 var(--pad-x) 72px;
+      background: rgba(255, 255, 255, .74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: clamp(24px, 3.2vw, 44px);
+      border: 1px solid rgba(255, 255, 255, .8);
+      box-shadow: 0 20px 48px rgba(100, 60, 50, .1);
+    }
+
+    .itinerary-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .itinerary-title {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(26px, 2.3vw, 34px);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .itinerary-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.55;
+    }
+
+    .itinerary-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .itinerary-tab {
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(247, 217, 198, .55);
+      color: var(--ink);
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .itinerary-tab.is-active {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .route-timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .route-stop {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid rgba(29, 26, 28, .06);
+      box-shadow: 0 8px 22px rgba(90, 50, 40, .06);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .route-day {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: #b76704;
+    }
+
+    .route-place {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .route-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .custom-route-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: rgba(247, 217, 198, .48);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+
+    .custom-route-text {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .custom-route-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color .25s ease, transform .25s var(--out);
+    }
+
+    .btn-dark:hover {
+      background: var(--orange);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.3px solid var(--ink);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* ================= MONSOON GUIDE STRIP ================= */
+    .monsoon-strip {
+      margin: 0 var(--pad-x) 84px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .monsoon-card {
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid rgba(255, 255, 255, .8);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(100, 60, 50, .07);
+    }
+
+    .monsoon-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: #b76704;
+      margin-bottom: 8px;
+    }
+
+    .monsoon-head {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .monsoon-copy {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ================= DETAIL VIEW ================= */
+    .detail-page {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: #fff;
+      overflow-y: auto;
+      overflow-x: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .55s var(--ease);
+    }
+
+    .detail-page.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .detail-peach-band {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 290px;
+      background: #f7d9c6;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .detail-inner {
+      position: relative;
+      z-index: 1;
+      padding: 100px var(--pad-x) 84px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .crumb-link {
+      font-weight: 500;
+      transition: opacity .2s ease;
+    }
+
+    .crumb-link:hover { opacity: .65; }
+    .crumb-sep { opacity: .55; }
+    .crumb-current { color: var(--light-muted); }
+
+    .detail-columns {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .detail-main-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 512 / 460;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #edd0be;
+      box-shadow: 0 18px 46px rgba(100, 60, 50, .14);
+    }
+
+    .detail-main-photo-wrap.is-hidden-for-flight {
+      opacity: 0;
+    }
+
+    .detail-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .quick-facts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .fact-tile {
+      background: #fbf6f2;
+      border: 1px solid rgba(29, 26, 28, .06);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .fact-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--light-muted);
+      margin-bottom: 4px;
+    }
+
+    .fact-val {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .detail-region-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(247, 217, 198, .65);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #6b4536;
+      margin-bottom: 12px;
+    }
+
+    .detail-title {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(30px, 2.7vw, 40px);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .detail-loc-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .detail-about-heading {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-weight: 400;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .detail-about-copy {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .planner-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 16px 44px rgba(100, 60, 50, .12);
+      border: 1px solid rgba(29, 26, 28, .05);
+      margin-bottom: 24px;
+    }
+
+    .planner-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .planner-card-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .duration-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #f5f3f2;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .transport-box {
+      background: #f5f3f2;
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .transport-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--light-muted);
+      margin-bottom: 4px;
+    }
+
+    .transport-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .cross-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cross-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(247, 217, 198, .52);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #6b4536;
+      transition: background-color .2s ease;
+    }
+
+    .cross-chip:hover {
+      background: rgba(247, 217, 198, .9);
+    }
+
+    .pin-route-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background-color .3s ease, transform .25s var(--out);
+    }
+
+    .pin-route-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+
+    .pin-route-btn.is-pinned {
+      background: #2e9f5b;
+    }
+
+    .highlights-heading {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-weight: 400;
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 16px;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .highlight-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--peach);
+      border: 2px solid var(--orange);
+      flex-shrink: 0;
+    }
+
+    .detail-stagger {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .65s var(--out), transform .65s var(--out);
+    }
+
+    .detail-page.is-revealed .detail-stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .similar-section {
+      margin-top: 64px;
+    }
+
+    .similar-heading {
+      font-family: 'Gilda Display', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(24px, 2.2vw, 32px);
+      margin-bottom: 24px;
+    }
+
+    .flight-clone {
+      position: fixed;
+      z-index: 180;
+      object-fit: cover;
+      pointer-events: none;
+      box-shadow: 0 22px 54px rgba(80, 40, 35, .28);
+      will-change: top, left, width, height, border-radius;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1000px) {
+      .nav-center {
+        display: none;
+      }
+
+      .dest-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .route-timeline {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .monsoon-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-divider,
+      .nav-visitors {
+        display: none;
+      }
+
+      .wtg-hero {
+        height: 64vh;
+        min-height: 460px;
+      }
+
+      .wtg-hero-inner {
+        padding-bottom: 108px;
+      }
+
+      .dest-grid,
+      .route-timeline,
+      .quick-facts-grid,
+      .highlights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <script src="loader.js"></script>
+
+  <!-- NAVIGATION -->
+  <header class="nav" id="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="nav-logo clickable">Ceylon Travel</a>
+      <div class="nav-divider" aria-hidden="true"></div>
+      <a href="index.html#stays" class="nav-visitors clickable">
+        <span>Stays</span>
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.5 3L7.5 6L4.5 9" />
+        </svg>
+      </a>
+    </div>
+
+    <nav class="nav-center" aria-label="Main navigation">
+      <a href="index.html#stays" class="nav-link clickable">Apartments</a>
+      <a href="where-to-go.html" class="nav-link is-active clickable">Where to go</a>
+      <a href="index.html#stays" class="nav-link clickable">Contact Us</a>
+    </nav>
+
+    <div class="nav-right">
+      <button type="button" class="nav-route-pill clickable" id="navRouteBtn" title="Jump to your custom Sri Lanka route">
+        <span>My Route</span>
+        <span class="route-count-dot" id="routeCountDot">0</span>
+      </button>
+
+      <button type="button" class="nav-pill clickable" id="navMenuBtn" aria-label="Open navigation menu">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <span class="nav-user-circle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8.5" r="4" />
+            <path d="M4.5 20.5c0-3.8 3.4-6.2 7.5-6.2s7.5 2.4 7.5 6.2" />
+          </svg>
+        </span>
+      </button>
+
+      <div class="nav-menu-popover" id="navMenuPopover">
+        <a href="index.html" class="nav-menu-item clickable">Home</a>
+        <a href="index.html#stays" class="nav-menu-item clickable">Apartments &amp; Villas</a>
+        <a href="where-to-go.html" class="nav-menu-item is-current clickable">Where to Go</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="wtg-hero" id="wtgHero">
+      <div class="wtg-hero-photo" aria-hidden="true"></div>
+      <div class="wtg-hero-scrim" aria-hidden="true"></div>
+
+      <div class="wtg-hero-inner">
+        <div class="wtg-eyebrow">Island Destination Guide &middot; Sri Lanka</div>
+        <h1 class="wtg-hero-title">
+          <span class="word-mask"><span class="word-inner">WHERE</span></span>
+          <span class="word-mask"><span class="word-inner">TO</span></span>
+          <span class="word-mask"><span class="word-inner">GO</span></span><br />
+          <span class="word-mask"><span class="word-inner">IN</span></span>
+          <span class="word-mask"><span class="word-inner">SRI</span></span>
+          <span class="word-mask"><span class="word-inner">LANKA</span></span>
+        </h1>
+        <p class="wtg-hero-sub">
+          From ancient rock citadels and misty tea-covered highlands to southern surf bays and wild eastern safaris—choose your regions by season and craft your island route.
+        </p>
+      </div>
+    </section>
+
+    <!-- REGION & SEASON FINDER -->
+    <div class="finder-wrap">
+      <div class="finder-bar">
+        <div class="finder-chips" id="regionChips">
+          <button type="button" class="finder-chip is-active clickable" data-region="all">All Regions</button>
+          <button type="button" class="finder-chip clickable" data-region="culture">Cultural Triangle</button>
+          <button type="button" class="finder-chip clickable" data-region="highlands">Hill Country</button>
+          <button type="button" class="finder-chip clickable" data-region="south">South Coast</button>
+          <button type="button" class="finder-chip clickable" data-region="east">East &amp; Safari</button>
+        </div>
+
+        <label class="season-select-wrap clickable">
+          <span class="season-select-label">Season</span>
+          <select class="season-select" id="seasonSelect" aria-label="Filter by travel season">
+            <option value="all">Year-Round</option>
+            <option value="west-south">Dec – Apr (West, South &amp; Hills)</option>
+            <option value="east-north">May – Sep (East Coast &amp; Culture)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <!-- DESTINATIONS GRID -->
+    <section class="dest-section" id="destSection">
+      <div class="dest-header">
+        <h2 class="dest-heading" id="destHeading">Iconic Regions &amp; Routes</h2>
+        <span class="dest-count-note" id="destCountNote">Showing 8 Sri Lanka destinations</span>
+      </div>
+      <div class="dest-grid" id="destGrid"></div>
+    </section>
+
+    <!-- INTERACTIVE ITINERARY PLANNER -->
+    <section class="itinerary-section" id="itinerarySection" aria-label="Suggested Sri Lanka itineraries">
+      <div class="itinerary-top">
+        <div>
+          <h2 class="itinerary-title">Classic Island Itineraries</h2>
+          <p class="itinerary-sub">
+            Because Sri Lanka is compact, you can climb misty tea hills at breakfast and watch Indian Ocean sunsets by dusk. Pick a pacing template or pin stops from the cards above.
+          </p>
+        </div>
+
+        <div class="itinerary-tabs" id="itineraryTabs">
+          <button type="button" class="itinerary-tab is-active clickable" data-plan="7">7 Days &middot; Highlights</button>
+          <button type="button" class="itinerary-tab clickable" data-plan="10">10 Days &middot; Tea &amp; Coast</button>
+          <button type="button" class="itinerary-tab clickable" data-plan="14">14 Days &middot; Full Loop</button>
+        </div>
+      </div>
+
+      <div class="route-timeline" id="routeTimeline"></div>
+
+      <div class="custom-route-bar">
+        <div class="custom-route-text" id="customRouteSummary">
+          <strong>Your Pinned Stops:</strong> Tap the <strong>+</strong> button on any destination card above to build your custom Sri Lanka route.
+        </div>
+        <div class="custom-route-actions">
+          <button type="button" class="btn-outline clickable" id="clearRouteBtn">Clear Route</button>
+          <a href="index.html#stays" class="btn-dark clickable">Browse Nearby Stays &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONSOON & SEASON GUIDE -->
+    <section class="monsoon-strip" aria-label="Sri Lanka monsoon weather guide">
+      <article class="monsoon-card">
+        <div class="monsoon-tag">Dec – Apr &middot; Southwest Dry</div>
+        <h3 class="monsoon-head">West, South &amp; Tea Hills</h3>
+        <p class="monsoon-copy">Calm turquoise seas along Galle, Weligama, and Mirissa with clear dawn views across Ella, Kandy, and Horton Plains—ideal for whale watching and coastal villas.</p>
+      </article>
+
+      <article class="monsoon-card">
+        <div class="monsoon-tag">May – Sep &middot; Northeast Dry</div>
+        <h3 class="monsoon-head">East Coast &amp; Ancient Cities</h3>
+        <p class="monsoon-copy">When southwest monsoons arrive, the eastern shore shines. Trincomalee, Pigeon Island, and Arugam Bay enjoy bright skies while Minneriya elephants gather in dry tanks.</p>
+      </article>
+
+      <article class="monsoon-card">
+        <div class="monsoon-tag">Oct – Nov &middot; Inter-Monsoon</div>
+        <h3 class="monsoon-head">Lush Green &amp; Shoulder Season</h3>
+        <p class="monsoon-copy">Passing afternoon showers turn waterfalls dramatic and keep boutique stays uncrowded. Mornings across Sigiriya and Kandy remain sunny and deeply tranquil.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- DESTINATION DETAIL PAGE -->
+  <section class="detail-page" id="detailPage" aria-hidden="true">
+    <div class="detail-peach-band" aria-hidden="true"></div>
+    <div class="detail-inner">
+      <div class="breadcrumb detail-stagger" style="transition-delay: 220ms;">
+        <a href="index.html" class="crumb-link clickable">Home</a>
+        <span class="crumb-sep">&rsaquo;</span>
+        <button type="button" class="crumb-link clickable" id="crumbAllRegions">Where to Go</button>
+        <span class="crumb-sep">&rsaquo;</span>
+        <span class="crumb-link" id="crumbRegion">Cultural Triangle</span>
+        <span class="crumb-sep">&rsaquo;</span>
+        <span class="crumb-current" id="crumbCurrent">Sigiriya &amp; Dambulla</span>
+      </div>
+
+      <div class="detail-columns">
+        <div class="detail-left">
+          <div class="detail-main-photo-wrap is-hidden-for-flight" id="detailPhotoWrap">
+            <img class="detail-main-img" id="detailMainImg" alt="" />
+          </div>
+
+          <div class="quick-facts-grid detail-stagger" style="transition-delay: 320ms;">
+            <div class="fact-tile">
+              <div class="fact-label">Best Months</div>
+              <div class="fact-val" id="factBestMonths">Jan – Sep</div>
+            </div>
+            <div class="fact-tile">
+              <div class="fact-label">Recommended Stay</div>
+              <div class="fact-val" id="factStayLength">2 Nights</div>
+            </div>
+            <div class="fact-tile">
+              <div class="fact-label">Travel Pace</div>
+              <div class="fact-val" id="factVibe">History &amp; Safari</div>
+            </div>
+            <div class="fact-tile">
+              <div class="fact-label">Distance from Colombo</div>
+              <div class="fact-val" id="factDistance">4 hrs by road</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-right">
+          <div class="detail-stagger" style="transition-delay: 300ms;">
+            <div class="detail-region-tag" id="detailTag">Cultural Triangle</div>
+            <h1 class="detail-title" id="detailTitle">Sigiriya &amp; Dambulla</h1>
+            <div class="detail-loc-sub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span id="detailArea">Matale District, Central-North</span>
+            </div>
+          </div>
+
+          <div class="detail-stagger" style="transition-delay: 370ms;">
+            <h2 class="detail-about-heading">Why Go Here</h2>
+            <p class="detail-about-copy" id="detailAboutCopy"></p>
+          </div>
+
+          <div class="planner-card detail-stagger" style="transition-delay: 440ms;">
+            <div class="planner-card-head">
+              <h3 class="planner-card-title">Getting There &amp; Nearby Connections</h3>
+              <span class="duration-pill" id="detailDurationPill">2 Nights</span>
+            </div>
+            <div class="transport-box">
+              <div class="transport-label">Transport &amp; Logistics</div>
+              <p class="transport-text" id="detailTransport"></p>
+            </div>
+            <div class="cross-links">
+              <a href="index.html#stays" class="cross-chip clickable" id="nearbyStayLink">Stay: Sigiriya Jungle Sanctuary &rarr;</a>
+            </div>
+            <button type="button" class="pin-route-btn clickable" id="pinRouteBtn">Add Stop to My Route</button>
+          </div>
+
+          <div class="detail-stagger" style="transition-delay: 510ms;">
+            <h3 class="highlights-heading">Top Experiences</h3>
+            <div class="highlights-grid" id="highlightsGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="similar-section detail-stagger" style="transition-delay: 580ms;">
+        <h2 class="similar-heading">Continue Exploring Sri Lanka</h2>
+        <div class="dest-grid" id="similarGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const REGION_LABELS = {
+        culture: 'Cultural Triangle',
+        highlands: 'Hill Country',
+        south: 'South Coast',
+        east: 'East & Safari'
+      };
+
+      const DESTINATIONS = [
+        {
+          id: 'sigiriya',
+          name: 'Sigiriya & Dambulla',
+          area: 'Matale District, North Central',
+          region: 'culture',
+          seasons: ['west-south', 'east-north'],
+          badge: 'UNESCO Sky Citadel',
+          photo: 'images/stay-7.jpg',
+          bestMonths: 'Jan – Sep (Best Sunrise)',
+          stayLength: '2 Nights',
+          vibe: 'Ancient Heritage & Wildlife',
+          distance: '4 hrs from Colombo / 2.5 hrs from Kandy',
+          about: 'Towering 200 meters above emerald dry-zone jungle, King Kashyapa’s 5th-century Lion Rock fortress crowns Sri Lanka’s Cultural Triangle. Pair a dawn ascent past mirror walls and frescoes with Dambulla’s golden cave temples and afternoon elephant gatherings at Minneriya.',
+          transport: 'Private car from Colombo Airport (4 hrs) or Kandy (2.5 hrs). Tuk-tuks easily connect Sigiriya village, Pidurangala Rock, and Dambulla.',
+          nearbyStay: 'Stay: Sigiriya Jungle Sanctuary',
+          nearbyHidden: 'Hidden Gem: Ritigala Forest Monastery',
+          experiences: [
+            'Sigiriya Lion Rock dawn climb',
+            'Pidurangala sunset panorama',
+            'Dambulla Royal Cave Temple',
+            'Minneriya elephant gathering',
+            'Ancient Polonnaruwa cycling',
+            'Village bullock-cart & lake lunch'
+          ]
+        },
+        {
+          id: 'kandy',
+          name: 'Kandy & Peradeniya',
+          area: 'Central Province Highlands',
+          region: 'culture',
+          seasons: ['west-south'],
+          badge: 'Sacred Hill Capital',
+          photo: 'images/stay-5.jpg',
+          bestMonths: 'Dec – Apr & Jul – Aug',
+          stayLength: '1–2 Nights',
+          vibe: 'Royal Heritage & Gardens',
+          distance: '3 hrs by scenic express train from Colombo',
+          about: 'Cradled around a tranquil misty lake in the central hills, Kandy was the last royal capital of ancient Sri Lanka. Mornings open with drum rhythms at the Temple of the Sacred Tooth Relic and walks beneath towering bamboo avenues in Peradeniya Royal Botanical Gardens.',
+          transport: 'Take the morning Intercity Express train from Colombo Fort (2.5–3 hrs) or drive via the Kadugannawa pass. Kandy is also the starting point for the iconic highland train to Ella.',
+          nearbyStay: 'Stay: Kandy Lakefront Manor',
+          nearbyHidden: 'Hidden Gem: Sembuwatta Lake & Meemure',
+          experiences: [
+            'Temple of the Sacred Tooth Relic',
+            'Peradeniya Royal Botanical Gardens',
+            'Evening Kandyan cultural dance',
+            'Kandy Lake twilight promenade',
+            'Udawattakele Forest Sanctuary',
+            'Ceylon Tea Museum at Hantana'
+          ]
+        },
+        {
+          id: 'ella',
+          name: 'Ella & Nine Arch Ridge',
+          area: 'Badulla District, Uva Province',
+          region: 'highlands',
+          seasons: ['west-south', 'east-north'],
+          badge: 'Misty Tea & Trains',
+          photo: 'images/stay-2.jpg',
+          bestMonths: 'Jan – May & Jul – Sep',
+          stayLength: '2–3 Nights',
+          vibe: 'Hikes, Tea & Scenic Rail',
+          distance: '6–7 hrs scenic train from Kandy',
+          about: 'Framed by the dramatic cleft of Ella Gap and bright green tea ridges, Ella is Sri Lanka’s favorite mountain sanctuary. Watch heritage blue trains curve across the stone Nine Arch Bridge, hike Little Adam’s Peak at sunrise, and sip single-estate Ceylon tea as clouds drift over the valley.',
+          transport: 'Board the iconic Kandy-to-Ella hill train (book observation or 1st/2nd class reserved seats ahead), or arrive in 2.5 hrs by road from the south coast.',
+          nearbyStay: 'Stay: Ella Mist Tea Bungalow',
+          nearbyHidden: 'Hidden Gem: Diyaluma Upper Infinity Pools',
+          experiences: [
+            'Kandy to Ella scenic train ride',
+            'Nine Arch Bridge morning crossing',
+            'Little Adam’s Peak sunrise hike',
+            'Ella Rock panoramic ridge trek',
+            'Halpewatte Ceylon tea tasting',
+            'Ravana Falls & valley cafes'
+          ]
+        },
+        {
+          id: 'nuwara-eliya',
+          name: 'Nuwara Eliya & Horton Plains',
+          area: '1,868 m High Tea Country',
+          region: 'highlands',
+          seasons: ['west-south'],
+          badge: 'Cloud Forest & Tea',
+          photo: 'images/thumb-tea.jpg',
+          bestMonths: 'Jan – Apr (Clear Mornings)',
+          stayLength: '2 Nights',
+          vibe: 'Tea Estates & Cloud Treks',
+          distance: '5 hrs from Colombo / 2.5 hrs from Kandy',
+          about: 'High in Sri Lanka’s misty central massif, Nuwara Eliya wraps manicured tea slopes around crisp mountain air and historic planter bungalows. At daybreak, venture onto the UNESCO-listed Horton Plains plateau before clouds fill the 880-meter drop at World’s End.',
+          transport: 'Alight at Nanu Oya railway station on the Colombo–Badulla line (15 mins from Nuwara Eliya town) or wind up through Ramboda Falls by car.',
+          nearbyStay: 'Stay: Highland Planter Bungalows',
+          nearbyHidden: 'Hidden Gem: Bambarakanda & Lanka Ella',
+          experiences: [
+            'Horton Plains & World’s End trek',
+            'Pedro & Mackwoods tea estates',
+            'Baker’s Falls cloud-forest trail',
+            'Ramboda & St. Clair’s waterfalls',
+            'Gregory Lake morning rowboats',
+            'Victoria Park birdwatching'
+          ]
+        },
+        {
+          id: 'galle',
+          name: 'Galle Fort & Unawatuna',
+          area: 'Southern Province Coast',
+          region: 'south',
+          seasons: ['west-south'],
+          badge: '17th-Century Fort',
+          photo: 'images/thumb-galle.jpg',
+          bestMonths: 'Dec – Apr (Calm & Sunny)',
+          stayLength: '2–3 Nights',
+          vibe: 'Architecture, Dining & Reefs',
+          distance: '2 hrs via Southern Expressway from Colombo',
+          about: 'Enclosed by coral-and-granite bastions built by the Portuguese and Dutch, Galle Fort is a living heritage quarter of terracotta roofs, artisan boutiques, and oceanfront ramparts. Minutes south, Unawatuna and Thalpe offer palm-shaded bays and natural rock tide pools.',
+          transport: 'Fast 2-hour drive down the E01 Southern Expressway from Colombo, or take the coastal railway hugging Indian Ocean beaches.',
+          nearbyStay: 'Stay: Galle Fort Heritage Villa',
+          nearbyHidden: 'Hidden Gem: Koggala Lagoon & Spice Isles',
+          experiences: [
+            'Flag Rock & Lighthouse sunset walk',
+            'Dutch-colonial courtyard cafés',
+            'Thalpe coral reef rock pools',
+            'Unawatuna & Jungle Beach swim',
+            'Koggala stilt fishermen at dusk',
+            'Handunugoda white tea estate'
+          ]
+        },
+        {
+          id: 'mirissa',
+          name: 'Mirissa & Weligama Bay',
+          area: 'Matara District, Deep South',
+          region: 'south',
+          seasons: ['west-south'],
+          badge: 'Surf & Blue Whales',
+          photo: 'images/stay-6.jpg',
+          bestMonths: 'Nov – Apr (Whale Season)',
+          stayLength: '2–3 Nights',
+          vibe: 'Surfing, Palms & Ocean Wildlife',
+          distance: '2.5 hrs from Colombo via Expressway',
+          about: 'Where gentle sandy-bottom surf swells meet deep Indian Ocean trenches, Weligama and Mirissa deliver effortless coastal living. Catch dawn longboard waves across Weligama Bay, head offshore to spot migrating blue whales, and climb Coconut Tree Hill for fiery tropical sunsets.',
+          transport: 'Exit the Southern Expressway at Kokmaduwa or Godagama (2.5 hrs from Colombo), or ride the scenic southern coastal train to Weligama.',
+          nearbyStay: 'Stay: Weligama Cliff Pavilion & Mirissa Cabana',
+          nearbyHidden: 'Hidden Gem: Secret Beach Cove',
+          experiences: [
+            'Dawn blue-whale watching cruise',
+            'Weligama beginner surf sessions',
+            'Coconut Tree Hill sunset vista',
+            'Snorkeling with sea turtles at Polhena',
+            'Mirissa crescent-bay beach clubs',
+            'Fresh seafood lantern dinners'
+          ]
+        },
+        {
+          id: 'yala',
+          name: 'Yala & Bundala Wetlands',
+          area: 'Hambantota, Southeastern Coast',
+          region: 'east',
+          seasons: ['west-south', 'east-north'],
+          badge: 'Leopard Safari',
+          photo: 'images/stay-8.jpg',
+          bestMonths: 'Feb – Jul (Peak Wildlife)',
+          stayLength: '2 Nights',
+          vibe: 'Big-Game Safaris & Lagoons',
+          distance: '2.5 hrs east of Mirissa / 2.5 hrs from Ella',
+          about: 'Bordering wild Indian Ocean dunes and thorny scrub jungle, Yala National Park hosts one of the highest leopard densities on the planet alongside wild elephants, sloth bears, and painted storks. Neighboring Bundala’s coastal lagoons welcome thousands of migratory flamingos.',
+          transport: 'Perfect natural bridge between Ella and the South Coast—only 2.5 hours from either direction by private transfer.',
+          nearbyStay: 'Stay: Tissamaharama & Jungle Lodges',
+          nearbyHidden: 'Hidden Gem: Kudumbigala & Okanda Coast',
+          experiences: [
+            'Dawn 4x4 leopard tracking safari',
+            'Bundala Ramsar birdlife lagoons',
+            'Sithulpawwa ancient rock monastery',
+            'Tissa Wewa sunset fruit bats',
+            'Wild coastal sand-dune beaches',
+            'Kataragama sacred evening puja'
+          ]
+        },
+        {
+          id: 'trincomalee',
+          name: 'Trincomalee & Arugam Bay',
+          area: 'Eastern Province Shoreline',
+          region: 'east',
+          seasons: ['east-north'],
+          badge: 'East Coast Summer',
+          photo: 'images/stay-4.jpg',
+          bestMonths: 'May – Oct (Glassy Seas)',
+          stayLength: '3 Nights',
+          vibe: 'Reef Snorkeling & Point Breaks',
+          distance: '5 hrs from Colombo / 2.5 hrs from Sigiriya',
+          about: 'When southwest winds bring rain to Galle, Sri Lanka’s east coast basks in endless sunshine. Snorkel beside blacktip reef sharks at Pigeon Island near Trincomalee, watch sunsets from cliff-top Koneswaram Temple, or ride world-renowned right-hand surf breaks down in laid-back Arugam Bay.',
+          transport: 'Connect smoothly from Sigiriya to Trincomalee (2.5 hrs) or from Ella to Arugam Bay (3 hrs). Seasonal scenic flights also operate.',
+          nearbyStay: 'Stay: East Coast Beachfront Villas',
+          nearbyHidden: 'Hidden Gem: Kudumbigala Sanctuary',
+          experiences: [
+            'Pigeon Island marine snorkeling',
+            'Nilaveli & Uppuveli powder beaches',
+            'Koneswaram cliff-top Hindu temple',
+            'Arugam Bay Main Point surfing',
+            'Pottuvil lagoon mangrove boat',
+            'Sunrise whale & dolphin spotting'
+          ]
+        }
+      ];
+
+      const ITINERARIES = {
+        '7': [
+          { day: 'Days 1 – 2', place: 'Sigiriya & Dambulla', desc: 'Climb Lion Rock at sunrise, explore Dambulla caves, and spot wild elephants in Minneriya.' },
+          { day: 'Day 3', place: 'Kandy Hill Capital', desc: 'Visit the Temple of the Sacred Tooth Relic and stroll Kandy Lake before boarding the highland train.' },
+          { day: 'Days 4 – 5', place: 'Ella & Tea Country', desc: 'Ride the scenic mountain railway, walk the Nine Arch Bridge, and hike Little Adam’s Peak.' },
+          { day: 'Days 6 – 7', place: 'Galle Fort & Coast', desc: 'Unwind on southern palm beaches and stroll Galle’s 17th-century ramparts before heading to Colombo.' }
+        ],
+        '10': [
+          { day: 'Days 1 – 2', place: 'Sigiriya & Ritigala', desc: 'Explore the Cultural Triangle citadels plus the silent ancient forest monastery of Ritigala.' },
+          { day: 'Days 3 – 4', place: 'Kandy & Nuwara Eliya', desc: 'Tour royal spice and botanical gardens, then ascend through tea plantations to Horton Plains.' },
+          { day: 'Days 5 – 6', place: 'Ella & Diyaluma', desc: 'Two misty highland days hiking tea ridges and swimming Diyaluma’s upper cliff-edge pools.' },
+          { day: 'Days 7 – 10', place: 'Yala, Mirissa & Galle', desc: 'Dawn leopard safari in Yala followed by whale watching in Mirissa and boutique stays in Galle Fort.' }
+        ],
+        '14': [
+          { day: 'Days 1 – 3', place: 'Colombo, Kalpitiya & Sigiriya', desc: 'Start on northwest dolphin lagoons before crossing into the Cultural Triangle.' },
+          { day: 'Days 4 – 6', place: 'Trincomalee or Kandy/Meemure', desc: 'Snorkel Pigeon Island in May–Sep, or trek misty Knuckles trails in Meemure in Dec–Apr.' },
+          { day: 'Days 7 – 9', place: 'Nuwara Eliya & Ella', desc: 'Classic hill-country train loop, tea estate stays, and hidden highland waterfalls.' },
+          { day: 'Days 10 – 14', place: 'Yala, Weligama & Galle', desc: 'Wild safaris, laid-back southern surf bays, and heritage fort sunsets.' }
+        ]
+      };
+
+      /* ================= STATE ================= */
+      const STORAGE_ROUTE = 'ceylon_wtg_route_v1';
+      let pinnedIds = new Set();
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_ROUTE) || '[]');
+        if (Array.isArray(raw)) pinnedIds = new Set(raw);
+      } catch (_) {}
+
+      let activeRegion = 'all';
+      let activeSeason = 'all';
+      let activePlan = '7';
+      let activeDest = null;
+      let detailOpen = false;
+
+      function persistRoute() {
+        try {
+          localStorage.setItem(STORAGE_ROUTE, JSON.stringify(Array.from(pinnedIds)));
+        } catch (_) {}
+        routeCountDot.textContent = pinnedIds.size;
+        updateCustomRouteSummary();
+      }
+
+      /* ================= CURSOR ================= */
+      const cursorDot = document.getElementById('cursorDot');
+      let cursorVisible = false;
+
+      document.addEventListener('pointermove', (e) => {
+        cursorDot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        if (!cursorVisible) {
+          cursorVisible = true;
+          cursorDot.classList.add('is-visible');
+        }
+        const clickable = e.target.closest('.clickable, a, button, select, .dest-card');
+        cursorDot.classList.toggle('is-hover', Boolean(clickable));
+      }, { passive: true });
+
+      document.addEventListener('pointerdown', () => cursorDot.classList.add('is-pressed'));
+      document.addEventListener('pointerup', () => cursorDot.classList.remove('is-pressed'));
+      document.addEventListener('pointerleave', () => {
+        cursorVisible = false;
+        cursorDot.classList.remove('is-visible');
+      });
+
+      /* ================= NAVBAR & HERO ================= */
+      const navbar = document.getElementById('navbar');
+      const wtgHero = document.getElementById('wtgHero');
+      const navMenuBtn = document.getElementById('navMenuBtn');
+      const navMenuPopover = document.getElementById('navMenuPopover');
+      const navRouteBtn = document.getElementById('navRouteBtn');
+      const routeCountDot = document.getElementById('routeCountDot');
+
+      function updateNavSolid() {
+        if (detailOpen) {
+          navbar.classList.add('is-solid');
+          return;
+        }
+        navbar.classList.toggle('is-solid', window.scrollY > 120);
+      }
+
+      window.addEventListener('scroll', updateNavSolid, { passive: true });
+      window.addEventListener('DOMContentLoaded', () => {
+        requestAnimationFrame(() => wtgHero.classList.add('is-ready'));
+        updateNavSolid();
+        persistRoute();
+      });
+
+      navMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navMenuPopover.classList.toggle('is-open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.nav-right')) {
+          navMenuPopover.classList.remove('is-open');
+        }
+      });
+
+      navRouteBtn.addEventListener('click', () => {
+        if (detailOpen) closeDetail(false);
+        document.getElementById('itinerarySection').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      /* ================= DESTINATIONS GRID ================= */
+      const destGrid = document.getElementById('destGrid');
+      const destHeading = document.getElementById('destHeading');
+      const destCountNote = document.getElementById('destCountNote');
+      const regionChips = document.querySelectorAll('#regionChips .finder-chip');
+      const seasonSelect = document.getElementById('seasonSelect');
+
+      function getFilteredDestinations() {
+        return DESTINATIONS.filter((d) => {
+          if (activeRegion !== 'all' && d.region !== activeRegion) return false;
+          if (activeSeason !== 'all' && !d.seasons.includes(activeSeason)) return false;
+          return true;
+        });
+      }
+
+      function buildDestCard(dest) {
+        const card = document.createElement('article');
+        card.className = 'dest-card clickable';
+        card.dataset.destId = dest.id;
+
+        const isPinned = pinnedIds.has(dest.id);
+        card.innerHTML = `
+          <img class="dest-card-img" src="${dest.photo}" alt="${dest.name}" loading="lazy" />
+          <div class="dest-card-grad"></div>
+          <div class="dest-badge-pill">${dest.badge}</div>
+          <button type="button" class="pin-btn clickable ${isPinned ? 'is-pinned' : ''}" aria-label="${isPinned ? 'Remove from route' : 'Add to route'}">${isPinned ? '&#10003;' : '+'}</button>
+          <div class="dest-card-info">
+            <h3 class="dest-card-name">${dest.name}</h3>
+            <div class="dest-card-loc">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span>${dest.area}</span>
+            </div>
+            <div class="dest-card-meta">
+              <span>${dest.bestMonths.split('(')[0].trim()}</span>
+              <span>${dest.stayLength}</span>
+            </div>
+          </div>
+        `;
+
+        const pinBtn = card.querySelector('.pin-btn');
+        pinBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          togglePin(dest.id);
+        });
+
+        card.addEventListener('click', () => {
+          openDetail(dest, card.querySelector('.dest-card-img'));
+        });
+
+        return card;
+      }
+
+      function renderDestinations() {
+        const list = getFilteredDestinations();
+        destGrid.innerHTML = '';
+
+        if (activeRegion === 'all') {
+          destHeading.textContent = 'Iconic Regions & Routes';
+        } else {
+          destHeading.textContent = REGION_LABELS[activeRegion];
+        }
+        destCountNote.textContent = `Showing ${list.length} Sri Lanka destination${list.length === 1 ? '' : 's'}`;
+
+        list.forEach((dest) => {
+          destGrid.appendChild(buildDestCard(dest));
+        });
+      }
+
+      function syncRouteUI() {
+        document.querySelectorAll('.dest-card').forEach((card) => {
+          const id = card.dataset.destId;
+          const btn = card.querySelector('.pin-btn');
+          const pinned = pinnedIds.has(id);
+          if (btn) {
+            btn.classList.toggle('is-pinned', pinned);
+            btn.innerHTML = pinned ? '&#10003;' : '+';
+          }
+        });
+        if (activeDest) {
+          const pinned = pinnedIds.has(activeDest.id);
+          pinRouteBtn.classList.toggle('is-pinned', pinned);
+          pinRouteBtn.textContent = pinned ? 'Added to Your Route \u2713' : 'Add Stop to My Route';
+        }
+        persistRoute();
+      }
+
+      function togglePin(id) {
+        if (pinnedIds.has(id)) pinnedIds.delete(id);
+        else pinnedIds.add(id);
+        syncRouteUI();
+      }
+
+      regionChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          regionChips.forEach((c) => c.classList.remove('is-active'));
+          chip.classList.add('is-active');
+          activeRegion = chip.dataset.region;
+          renderDestinations();
+        });
+      });
+
+      seasonSelect.addEventListener('change', (e) => {
+        activeSeason = e.target.value;
+        renderDestinations();
+      });
+
+      /* ================= ITINERARY BUILDER ================= */
+      const routeTimeline = document.getElementById('routeTimeline');
+      const customRouteSummary = document.getElementById('customRouteSummary');
+      const itineraryTabs = document.querySelectorAll('#itineraryTabs .itinerary-tab');
+
+      function renderItinerary() {
+        const steps = ITINERARIES[activePlan] || ITINERARIES['7'];
+        routeTimeline.innerHTML = '';
+        steps.forEach((step) => {
+          const el = document.createElement('div');
+          el.className = 'route-stop';
+          el.innerHTML = `
+            <div class="route-day">${step.day}</div>
+            <div class="route-place">${step.place}</div>
+            <p class="route-desc">${step.desc}</p>
+          `;
+          routeTimeline.appendChild(el);
+        });
+      }
+
+      function updateCustomRouteSummary() {
+        if (pinnedIds.size === 0) {
+          customRouteSummary.innerHTML = '<strong>Your Pinned Stops:</strong> Tap the <strong>+</strong> button on any destination card above to build your custom Sri Lanka route.';
+          return;
+        }
+        const names = DESTINATIONS.filter((d) => pinnedIds.has(d.id)).map((d) => d.name);
+        customRouteSummary.innerHTML = `<strong>Your Pinned Route (${names.length}):</strong> ${names.join(' &rarr; ')}`;
+      }
+
+      itineraryTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          itineraryTabs.forEach((t) => t.classList.remove('is-active'));
+          tab.classList.add('is-active');
+          activePlan = tab.dataset.plan;
+          renderItinerary();
+        });
+      });
+
+      document.getElementById('clearRouteBtn').addEventListener('click', () => {
+        pinnedIds.clear();
+        syncRouteUI();
+      });
+
+      /* ================= DETAIL VIEW ================= */
+      const detailPage = document.getElementById('detailPage');
+      const detailPhotoWrap = document.getElementById('detailPhotoWrap');
+      const detailMainImg = document.getElementById('detailMainImg');
+      const crumbRegion = document.getElementById('crumbRegion');
+      const crumbCurrent = document.getElementById('crumbCurrent');
+      const detailTag = document.getElementById('detailTag');
+      const detailTitle = document.getElementById('detailTitle');
+      const detailArea = document.getElementById('detailArea');
+      const detailAboutCopy = document.getElementById('detailAboutCopy');
+      const detailDurationPill = document.getElementById('detailDurationPill');
+      const detailTransport = document.getElementById('detailTransport');
+      const nearbyStayLink = document.getElementById('nearbyStayLink');
+      const pinRouteBtn = document.getElementById('pinRouteBtn');
+      const highlightsGrid = document.getElementById('highlightsGrid');
+      const similarGrid = document.getElementById('similarGrid');
+      const factBestMonths = document.getElementById('factBestMonths');
+      const factStayLength = document.getElementById('factStayLength');
+      const factVibe = document.getElementById('factVibe');
+      const factDistance = document.getElementById('factDistance');
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function populateDetail(dest) {
+        activeDest = dest;
+        crumbRegion.textContent = REGION_LABELS[dest.region];
+        crumbCurrent.textContent = dest.name;
+        detailTag.textContent = `${REGION_LABELS[dest.region]} · ${dest.badge}`;
+        detailTitle.textContent = dest.name;
+        detailArea.textContent = dest.area;
+        detailAboutCopy.textContent = dest.about;
+        detailDurationPill.textContent = dest.stayLength;
+        detailTransport.textContent = dest.transport;
+        nearbyStayLink.innerHTML = `${dest.nearbyStay} &rarr;`;
+
+        factBestMonths.textContent = dest.bestMonths;
+        factStayLength.textContent = dest.stayLength;
+        factVibe.textContent = dest.vibe;
+        factDistance.textContent = dest.distance;
+
+        detailMainImg.src = dest.photo;
+        detailMainImg.alt = dest.name;
+
+        highlightsGrid.innerHTML = '';
+        dest.experiences.forEach((exp) => {
+          const item = document.createElement('div');
+          item.className = 'highlight-item';
+          item.innerHTML = `<span class="highlight-dot" aria-hidden="true"></span><span>${exp}</span>`;
+          highlightsGrid.appendChild(item);
+        });
+
+        syncRouteUI();
+
+        similarGrid.innerHTML = '';
+        DESTINATIONS.filter((d) => d.id !== dest.id).slice(0, 4).forEach((other) => {
+          similarGrid.appendChild(buildDestCard(other));
+        });
+      }
+
+      function openDetail(dest, sourceImgEl) {
+        const startRect = sourceImgEl.getBoundingClientRect();
+        populateDetail(dest);
+
+        detailOpen = true;
+        detailPage.scrollTop = 0;
+        detailPhotoWrap.classList.add('is-hidden-for-flight');
+        detailPage.classList.remove('is-revealed');
+        detailPage.classList.add('is-open');
+        detailPage.setAttribute('aria-hidden', 'false');
+        navbar.classList.add('is-solid');
+
+        requestAnimationFrame(() => {
+          const endRect = detailPhotoWrap.getBoundingClientRect();
+          const clone = document.createElement('img');
+          clone.src = dest.photo;
+          clone.className = 'flight-clone';
+          clone.style.top = `${startRect.top}px`;
+          clone.style.left = `${startRect.left}px`;
+          clone.style.width = `${startRect.width}px`;
+          clone.style.height = `${startRect.height}px`;
+          clone.style.borderRadius = '12px';
+          document.body.appendChild(clone);
+
+          requestAnimationFrame(() => detailPage.classList.add('is-revealed'));
+
+          const duration = 800;
+          const startTime = performance.now();
+
+          function flyStep(now) {
+            const t = Math.min(1, (now - startTime) / duration);
+            const p = easeInOutCubic(t);
+
+            clone.style.top = `${startRect.top + (endRect.top - startRect.top) * p}px`;
+            clone.style.left = `${startRect.left + (endRect.left - startRect.left) * p}px`;
+            clone.style.width = `${startRect.width + (endRect.width - startRect.width) * p}px`;
+            clone.style.height = `${startRect.height + (endRect.height - startRect.height) * p}px`;
+            clone.style.borderRadius = `${12 + (10 - 12) * p}px`;
+
+            if (t < 1) {
+              requestAnimationFrame(flyStep);
+            } else {
+              detailPhotoWrap.classList.remove('is-hidden-for-flight');
+              clone.remove();
+            }
+          }
+
+          requestAnimationFrame(flyStep);
+        });
+      }
+
+      function closeDetail(scrollTop) {
+        if (!detailOpen) return;
+        detailOpen = false;
+        detailPage.classList.remove('is-open', 'is-revealed');
+        detailPage.setAttribute('aria-hidden', 'true');
+        updateNavSolid();
+        if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('crumbAllRegions').addEventListener('click', () => closeDetail(false));
+      pinRouteBtn.addEventListener('click', () => {
+        if (activeDest) togglePin(activeDest.id);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && detailOpen) closeDetail(false);
+      });
+
+      renderDestinations();
+      renderItinerary();
+    })();
+  </script>
+  <script type="module" src="guest-auth.js"></script>
+</body>
+</html>
